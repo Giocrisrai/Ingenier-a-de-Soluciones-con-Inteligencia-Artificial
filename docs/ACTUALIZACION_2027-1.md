@@ -88,7 +88,7 @@ parámetro, así que sus salidas siguen siendo válidas.
 | SDK `groq` 1.7 y `openai` 2.54 con transporte HTTP simulado | Ambos envían `max_completion_tokens` en el cuerpo de la petición |
 | Runner e2e (`scripts/e2e.py`) sobre los 28 `.py` del curso, sin clave | 19/28 OK. Los 9 que fallan son los que necesitan `GROQ_API_KEY` y fallan con el mensaje de "falta clave" (es lo esperado). Las dos apps Streamlit renderizan con `AppTest`. Los notebooks no se ejecutaron porque todos llaman a Groq. |
 | Stack de `deploy/` en Docker (prueba de humo idéntica a `deploy-ci.yml`, con puertos 18080/18443 porque el 443 local estaba ocupado) | OK: `/api/health` en modo demo; `/chat` responde; el guardrail bloquea la inyección; el rol `system` en el historial da 422; el backend no está expuesto al host; frontend con HTTP 200. Dentro del contenedor: Python 3.13.18, Debian 13.8, uid 10001, fastapi 0.165.1, openai 3.63.0, streamlit 1.68.0. |
-| Imagen Jupyter raíz (`Dockerfile`) | Ver el resumen de entrega |
+| Imagen Jupyter raíz (`Dockerfile`) | OK: compila con `uv sync --frozen` en Python 3.13.18 y Debian 13.8 (langchain-core 1.9.0, groq 1.7.0), y `verify_env.py` pasa dentro del contenedor |
 | `ruff` 0.17.6 (reglas F401/F811/F841/E9) | 49 hallazgos antes y 49 después. Ninguno está en código que se haya tocado: todos son imports sin uso que ya existían en notebooks. |
 
 **No se pudo verificar** (requiere claves): la ejecución real contra Groq de los notebooks

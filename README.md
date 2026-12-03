@@ -104,7 +104,7 @@ uv run python ruta/al/script.py
 **Python no instalado en tu máquina:** uv puede instalar una versión compatible para el proyecto, por ejemplo:
 
 ```bash
-uv python install 3.11
+uv python install 3.13   # la versión de .python-version
 uv sync
 ```
 

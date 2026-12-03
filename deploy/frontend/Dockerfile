@@ -1,5 +1,5 @@
 # Frontend Streamlit — imagen slim, usuario no-root.
-FROM python:3.11-slim-bookworm
+FROM python:3.13-slim-trixie
 
 ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1
 
