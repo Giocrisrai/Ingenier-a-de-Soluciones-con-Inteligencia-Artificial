@@ -66,7 +66,7 @@ class AgentClient:
             "model": self.modelo,
             "messages": mensajes,
             "temperature": 0.3,
-            "max_tokens": 500,
+            "max_completion_tokens": 500,
         }
         # gpt-oss en Groq razona por defecto; sin esto la respuesta puede ir vacía.
         if "groq.com" in self.base_url and "gpt-oss" in self.modelo:

@@ -101,7 +101,7 @@ def main():
             st.sidebar.warning("⚠️ El solapamiento debe ser menor que el tamaño del chunk")
     
     # Botón de calcular
-    calculate_button = st.sidebar.button("🔄 Calcular Chunks", type="primary", use_container_width=True)
+    calculate_button = st.sidebar.button("🔄 Calcular Chunks", type="primary", width="stretch")
     
     # Área principal
     col1, col2 = st.columns([1, 1])

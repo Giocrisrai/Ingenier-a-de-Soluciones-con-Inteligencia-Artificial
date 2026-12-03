@@ -82,7 +82,7 @@ Este cuaderno es el punto de partida. Aprenderás a realizar llamadas directas a
     - Obtener la API key en https://console.groq.com/ y configurarla de forma segura.
     - Configurar la variable de entorno y el cliente de `groq`.
     - Realizar una llamada básica `chat.completions.create`.
-    - Usar parámetros clave como `model`, `messages`, `temperature` y `max_tokens`.
+    - Usar parámetros clave como `model`, `messages`, `temperature` y `max_completion_tokens` (el antiguo `max_tokens` está deprecado en el SDK).
     - Aplicar el rol `system` para guiar el comportamiento del modelo.
 - **Cómo usarlo**:
     1. Asegúrate de tener la variable de entorno `GROQ_API_KEY` configurada (`.env` en local, Secrets en Colab).

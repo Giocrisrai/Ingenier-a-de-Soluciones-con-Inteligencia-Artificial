@@ -130,9 +130,13 @@ Problema + "Piensa paso a paso" → Razonamiento + Solución
 
 ### Bibliotecas Útiles
 ```python
-# Evaluación de prompts
-from langchain.evaluation import load_evaluator
-from langchain.prompts import PromptTemplate
+# Plantillas de prompt (LangChain 1.x: viven en langchain_core)
+from langchain_core.prompts import ChatPromptTemplate, PromptTemplate
+
+# Evaluación de prompts: experimentos en LangSmith (Client().evaluate) y
+# evaluadores LLM-as-judge listos en `openevals`. `langchain.evaluation`
+# ya no existe en LangChain 1.x (quedó en langchain_classic).
+from langsmith import Client
 
 # Testing y comparación
 import pandas as pd

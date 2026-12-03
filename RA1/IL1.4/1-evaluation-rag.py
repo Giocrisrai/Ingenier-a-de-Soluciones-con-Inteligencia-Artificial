@@ -195,7 +195,7 @@ Responde SOLO con el número:"""
             model=CHAT_MODEL,
             messages=[{"role": "user", "content": eval_prompt}],
             temperature=0.1,
-            max_tokens=10,
+            max_completion_tokens=10,
         )
         raw = result.choices[0].message.content or ""
         parsed = _parse_score_1_to_10(raw)
@@ -231,7 +231,7 @@ Responde SOLO con el número:"""
             model=CHAT_MODEL,
             messages=[{"role": "user", "content": eval_prompt}],
             temperature=0.1,
-            max_tokens=10,
+            max_completion_tokens=10,
         )
         raw = result.choices[0].message.content or ""
         parsed = _parse_score_1_to_10(raw)
@@ -263,7 +263,7 @@ Responde SOLO 'SI' o 'NO':"""
                 model=CHAT_MODEL,
                 messages=[{"role": "user", "content": eval_prompt}],
                 temperature=0.1,
-                max_tokens=5,
+                max_completion_tokens=5,
             )
             raw_ans = (result.choices[0].message.content or "").strip()
             ok = bool(re.match(r"^(sí|si)\b", raw_ans, re.IGNORECASE))
@@ -373,7 +373,7 @@ Responde basándote únicamente en el contexto proporcionado."""
             model=CHAT_MODEL,
             messages=[{"role": "user", "content": prompt}],
             temperature=0.7,
-            max_tokens=600,
+            max_completion_tokens=600,
         )
         
         generation_time = time.time() - start_time

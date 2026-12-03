@@ -58,7 +58,7 @@ def comprobar_sdk() -> None:
     respuesta = cliente.chat.completions.create(
         model=MODELO_RAPIDO,
         messages=[{"role": "user", "content": PREGUNTA}],
-        max_tokens=16,
+        max_completion_tokens=16,
         temperature=0,
         reasoning_effort="low",
     )
