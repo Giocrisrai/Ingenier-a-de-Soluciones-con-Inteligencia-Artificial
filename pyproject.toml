@@ -18,6 +18,7 @@ dependencies = [
     # --- Embeddings locales (Groq no ofrece endpoint de embeddings) ---
     "langchain-huggingface>=1.0.0",
     "sentence-transformers>=3.0.0",
+    "torch>=2.4",  # directa solo para elegir la rueda CPU en Linux (ver [tool.uv.sources])
     "langchain>=1.0.0",
     # Se importa directo (vector store en memoria, prompts, LCEL). langchain-community
     # NO va: está en sunset desde mayo de 2026 (langchain-community#674).
@@ -57,3 +58,13 @@ dependencies = [
 
 [tool.uv]
 package = false
+
+# En Linux (Docker y CI) se usa PyTorch CPU: la variante con CUDA pesa varios GB
+# y llena el disco del runner. En macOS/Windows se mantiene la rueda de PyPI.
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
