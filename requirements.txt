@@ -24,6 +24,7 @@ crewai-tools>=1.15.0
 # Groq no ofrece endpoint de embeddings: se usa un modelo local de HuggingFace.
 langchain-huggingface>=1.0.0
 sentence-transformers>=3.0.0
+torch>=2.4
 faiss-cpu>=1.7.0
 tiktoken>=0.5.0
 
