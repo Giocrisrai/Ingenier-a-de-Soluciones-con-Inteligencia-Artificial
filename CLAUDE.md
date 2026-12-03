@@ -56,6 +56,8 @@ was dropped when its free tier ended — there must be **no** references to `GIT
 Based on notebook imports and course materials:
 - `langchain-groq` (`ChatGroq`): the default way to call an LLM in this repo
 - `groq`: official SDK, used only where a notebook teaches the raw API
+- Vector store: `langchain_core.vectorstores.InMemoryVectorStore` (+ raw `faiss` to show the index). Do NOT use `langchain_community` (sunset since May 2026) nor `RetrievalQA` (use an LCEL chain).
+- LangSmith experiments: `Client().evaluate(...)`; `langsmith.evaluation.evaluate` is deprecated.
 - `langchain-huggingface` + `sentence-transformers`: local embeddings for RAG
 - Agent frameworks: LangGraph (`create_agent` / `StateGraph`), LangChain classic (`AgentExecutor` as contrast), CrewAI (LiteLLM — model ids need the `groq/` prefix)
 - Observability tools: LangSmith, Langfuse, Arize for monitoring
@@ -70,6 +72,8 @@ llm = ChatGroq(model=os.getenv("GROQ_MODEL", "openai/gpt-oss-120b"), temperature
 # Raw SDK (only where the notebook teaches the bare API)
 from groq import Groq
 cliente = Groq()  # reads GROQ_API_KEY from the environment
+# Raw SDK calls use max_completion_tokens (max_tokens is deprecated in groq/openai SDKs).
+# ChatGroq and CrewAI LLM keep their own `max_tokens` field.
 
 # Embeddings — Groq has NO embeddings endpoint, so these run locally
 from langchain_huggingface import HuggingFaceEmbeddings

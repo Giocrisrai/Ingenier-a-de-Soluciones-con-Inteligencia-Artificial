@@ -66,6 +66,6 @@ uv run python RA3/IL3.1/3-observar-grafo.py
 
 ## Recursos
 
-- [OpenTelemetry Python](https://opentelemetry.io/docs/instrumentation/python/)
+- [OpenTelemetry Python](https://opentelemetry.io/docs/languages/python/)
 - [LangSmith Tracing](https://docs.smith.langchain.com/tracing)
 - [Python Logging Cookbook](https://docs.python.org/3/howto/logging-cookbook.html)
