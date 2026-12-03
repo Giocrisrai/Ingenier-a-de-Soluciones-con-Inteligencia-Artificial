@@ -66,11 +66,11 @@ Mientras que la memoria gestiona el **historial interno**, la verdadera potencia
   - Un agente avanzado necesita acceder a APIs, bases de datos, sistemas de archivos y otros servicios.
 
 - **Model Context Protocol (MCP)**:
-  - Es un estándar emergente que busca unificar cómo los modelos acceden a herramientas externas.
+  - Es el estándar abierto (hoy bajo la Agentic AI Foundation de la Linux Foundation) que unifica cómo los modelos acceden a herramientas, recursos y prompts externos. Especificación vigente: [2026-07-28](https://modelcontextprotocol.io/specification/versioning).
   - **Objetivo**: Crear un "lenguaje universal" para que cualquier modelo pueda usar cualquier herramienta sin adaptaciones complejas.
   - **Concepto Clave**: Define un esquema (`schema`) claro sobre qué puede hacer una herramienta y qué información necesita, similar a como OpenAPI/Swagger documenta las APIs.
 
-Aunque aún no es un estándar universalmente adoptado, los principios de MCP (descripciones claras, esquemas de entrada/salida) son fundamentales para construir agentes robustos y extensibles.
+Hoy MCP está adoptado por los principales clientes (IDEs, asistentes, SDKs de agentes) y por proveedores de modelos: Groq, por ejemplo, acepta servidores MCP remotos en su Responses API. Sus principios (descripciones claras, esquemas de entrada/salida) son los mismos que ya aplicas en function calling; MCP los vuelve un contrato entre procesos. Ojo: un servidor MCP es **código de terceros con permisos**, y entra en el riesgo de cadena de suministro (OWASP LLM04 / ASI04).
 
 ## 4. Robustez: los fallos que sí van a ocurrir
 
