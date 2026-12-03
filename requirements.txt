@@ -4,16 +4,16 @@
 # pip install -r requirements.txt es respaldo si no puedes usar uv.
 
 # --- LLMs y APIs (Groq) ---
-groq>=0.11.0
+groq>=1.0.0
 # Cliente genérico del protocolo tipo OpenAI (lo usa deploy/backend/agent.py).
-openai>=1.0.0
-langchain-groq>=0.2.0
+openai>=2.0.0
+langchain-groq>=1.0.0
 langchain>=1.0.0
-langchain-community>=0.3.0
-langchain-text-splitters>=0.3.0
-langchain-classic>=0.3.0
-langsmith>=0.3.0
-langgraph>=0.3.0
+langchain-core>=1.0.0
+langchain-text-splitters>=1.0.0
+langchain-classic>=1.0.0
+langsmith>=0.5.0
+langgraph>=1.0.0
 
 # --- Agentes ---
 # El extra [litellm] es obligatorio: CrewAI llega a Groq via LiteLLM (prefijo "groq/").
@@ -22,7 +22,7 @@ crewai-tools>=1.15.0
 
 # --- RAG y Embeddings ---
 # Groq no ofrece endpoint de embeddings: se usa un modelo local de HuggingFace.
-langchain-huggingface>=0.1.0
+langchain-huggingface>=1.0.0
 sentence-transformers>=3.0.0
 faiss-cpu>=1.7.0
 tiktoken>=0.5.0
@@ -39,7 +39,7 @@ plotly>=5.15.0
 seaborn>=0.12.0
 
 # --- Web y Apps ---
-streamlit>=1.30.0
+streamlit>=1.60.0
 requests>=2.31.0
 httpx>=0.25.0
 

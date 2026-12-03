@@ -9,20 +9,22 @@ readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
     # --- Groq: proveedor de LLMs del curso ---
-    "groq>=0.11.0",
+    "groq>=1.0.0",
     # Cliente genérico del protocolo tipo OpenAI. NO es para hablar con OpenAI:
     # lo usa deploy/backend/agent.py apuntando a la URL de Groq, para que el
     # artefacto desplegable no quede atado a un proveedor concreto.
-    "openai>=1.0.0",
-    "langchain-groq>=0.2.0",
+    "openai>=2.0.0",
+    "langchain-groq>=1.0.0",
     # --- Embeddings locales (Groq no ofrece endpoint de embeddings) ---
-    "langchain-huggingface>=0.1.0",
+    "langchain-huggingface>=1.0.0",
     "sentence-transformers>=3.0.0",
     "langchain>=1.0.0",
-    "langchain-community>=0.3.0",
-    "langchain-text-splitters>=0.3.0",
-    "langsmith>=0.3.0",
-    "langgraph>=0.3.0",
+    # Se importa directo (vector store en memoria, prompts, LCEL). langchain-community
+    # NO va: está en sunset desde mayo de 2026 (langchain-community#674).
+    "langchain-core>=1.0.0",
+    "langchain-text-splitters>=1.0.0",
+    "langsmith>=0.5.0",
+    "langgraph>=1.0.0",
     # CrewAI habla con Groq a través de LiteLLM (prefijo "groq/"): desde crewai 1.x
     # LiteLLM ya no viene incluido y Groq no es un proveedor nativo, así que el extra
     # [litellm] es obligatorio o `LLM(model="groq/...")` falla con ImportError.
@@ -37,7 +39,7 @@ dependencies = [
     "matplotlib>=3.7.0",
     "plotly>=5.15.0",
     "seaborn>=0.12.0",
-    "streamlit>=1.30.0",
+    "streamlit>=1.60.0",
     "requests>=2.31.0",
     "httpx>=0.25.0",
     "python-dotenv>=1.0.0",
@@ -46,7 +48,7 @@ dependencies = [
     "ipykernel>=6.0.0",
     "pytest>=7.0.0",
     "wikipedia>=1.4.0",
-    "langchain-classic>=0.3.0",
+    "langchain-classic>=1.0.0",
     "lxml>=6.0.2",
     "fastapi>=0.136.3",
     "uvicorn[standard]>=0.42.0",
