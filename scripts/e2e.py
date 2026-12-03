@@ -142,9 +142,10 @@ def main() -> int:
             fallos[nombre] = error
 
     print(f"\n{len(rutas) - len(fallos)}/{len(rutas)} OK")
-    (Path(tempfile.gettempdir()) / "e2e" / "resumen.json").write_text(
-        json.dumps(fallos, ensure_ascii=False, indent=2), encoding="utf-8"
-    )
+    # La carpeta solo la crean los notebooks: si se corrieron solo scripts, no existe.
+    resumen = Path(tempfile.gettempdir()) / "e2e" / "resumen.json"
+    resumen.parent.mkdir(parents=True, exist_ok=True)
+    resumen.write_text(json.dumps(fallos, ensure_ascii=False, indent=2), encoding="utf-8")
     return 1 if fallos else 0
 
 
