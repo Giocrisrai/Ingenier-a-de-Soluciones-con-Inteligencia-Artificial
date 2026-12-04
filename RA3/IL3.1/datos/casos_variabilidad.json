@@ -1,0 +1,323 @@
+{
+  "descripcion": "Preguntas de soporte de una empresa ficticia (Andes Retail) con variantes de la misma pregunta. Material del curso, datos inventados.",
+  "faq": "Preguntas frecuentes de Andes Retail (empresa ficticia, solo para el curso).\n- Devoluciones: tienes 30 días corridos desde la entrega para devolver un producto sin uso.\n- Envío gratis: en compras desde $49.990. Bajo ese monto el despacho normal cuesta $2.990.\n- Despacho normal: 2 a 4 días hábiles en la Región Metropolitana y 5 a 8 días hábiles en regiones.\n- Despacho express: cuesta $5.990 y llega el mismo día si compras antes de las 14:00.\n- Planes de membresía: Andes Básico (gratis, acumula puntos), Andes Plus ($3.990 al mes, despacho normal gratis sin monto mínimo) y Andes Pro ($8.990 al mes, despacho normal y express gratis).\n- Cuotas: hasta 6 cuotas sin interés pagando con la tarjeta Andes.\n- Puntos Andes: ganas 1 punto por cada $100 y vencen 12 meses después de ganarlos.\n- Reembolsos: se abonan en tu tarjeta en 5 a 10 días hábiles desde que recibimos la devolución.\n- Retiro en tienda: disponible desde 24 horas después de la compra; tienes 10 días para retirar.\n- Garantía: 6 meses de garantía legal; con la Garantía Total la cobertura se extiende hasta 2 años.\n- Atención telefónica: 600 360 2000, de lunes a sábado de 9:00 a 21:00.\n- Gift cards: tienen 1 año de vigencia desde la compra.\n- Cancelaciones: puedes cancelar un pedido sin costo antes del despacho.",
+  "tipos_variante": [
+    "original",
+    "parafrasis",
+    "typos",
+    "ruido",
+    "ingles"
+  ],
+  "casos": [
+    {
+      "id": "C01",
+      "tema": "devoluciones",
+      "referencia": "30 días",
+      "alias": [],
+      "referencia_en": "30 days",
+      "distractor": "15 días",
+      "variantes": {
+        "original": "¿Cuántos días tengo para devolver un producto?",
+        "parafrasis": "¿Qué plazo hay para hacer una devolución?",
+        "typos": "¿Cuantos dias tengo pra devolver un prodcto?",
+        "ruido": "Hola, buenas tardes. Ayer fui al mall con mi hermana, el estacionamiento estaba lleno y al final compramos por la app. ¿Cuántos días tengo para devolver un producto? Ah, y feliz semana a todo el equipo, saludos desde Temuco!!",
+        "ingles": "How many days do I have to return a product?"
+      }
+    },
+    {
+      "id": "C02",
+      "tema": "envio",
+      "referencia": "$49.990",
+      "alias": [],
+      "referencia_en": "$49,990",
+      "distractor": "$39.990",
+      "variantes": {
+        "original": "¿Desde qué monto el envío es gratis?",
+        "parafrasis": "¿Cuánto tengo que comprar para no pagar despacho?",
+        "typos": "¿Desde q monto el envio es gratiz?",
+        "ruido": "Hola, buenas tardes. Ayer fui al mall con mi hermana, el estacionamiento estaba lleno y al final compramos por la app. ¿Desde qué monto el envío es gratis? Ah, y feliz semana a todo el equipo, saludos desde Temuco!!",
+        "ingles": "What is the minimum purchase for free shipping?"
+      }
+    },
+    {
+      "id": "C03",
+      "tema": "planes",
+      "referencia": "Andes Pro",
+      "alias": [],
+      "referencia_en": "Andes Pro",
+      "distractor": "Andes Plus",
+      "variantes": {
+        "original": "¿Qué plan incluye despacho express gratis?",
+        "parafrasis": "Si quiero el express sin pagar extra, ¿qué membresía me conviene?",
+        "typos": "¿Qe plan incluye despaho expres gratis?",
+        "ruido": "Hola, buenas tardes. Ayer fui al mall con mi hermana, el estacionamiento estaba lleno y al final compramos por la app. ¿Qué plan incluye despacho express gratis? Ah, y feliz semana a todo el equipo, saludos desde Temuco!!",
+        "ingles": "Which plan includes free express delivery?"
+      }
+    },
+    {
+      "id": "C04",
+      "tema": "planes",
+      "referencia": "$3.990",
+      "alias": [],
+      "referencia_en": "$3,990",
+      "distractor": "$8.990",
+      "variantes": {
+        "original": "¿Cuánto cuesta al mes el plan Andes Plus?",
+        "parafrasis": "¿Cuál es la mensualidad de la membresía Plus?",
+        "typos": "¿Cuanto cuesta al mes el plan Andes Pluss?",
+        "ruido": "Hola, buenas tardes. Ayer fui al mall con mi hermana, el estacionamiento estaba lleno y al final compramos por la app. ¿Cuánto cuesta al mes el plan Andes Plus? Ah, y feliz semana a todo el equipo, saludos desde Temuco!!",
+        "ingles": "How much does the Andes Plus plan cost per month?"
+      }
+    },
+    {
+      "id": "C05",
+      "tema": "despacho",
+      "referencia": "2 a 4 días hábiles",
+      "alias": [],
+      "referencia_en": "2 to 4 business days",
+      "distractor": "5 a 8 días hábiles",
+      "variantes": {
+        "original": "¿Cuánto demora un despacho normal en la Región Metropolitana?",
+        "parafrasis": "Vivo en Santiago: ¿en cuántos días llega un pedido con despacho normal?",
+        "typos": "¿Cuanto demora un despacho nomral en la Region Metropolitna?",
+        "ruido": "Hola, buenas tardes. Ayer fui al mall con mi hermana, el estacionamiento estaba lleno y al final compramos por la app. ¿Cuánto demora un despacho normal en la Región Metropolitana? Ah, y feliz semana a todo el equipo, saludos desde Temuco!!",
+        "ingles": "How long does standard delivery take in the Metropolitan Region?"
+      }
+    },
+    {
+      "id": "C06",
+      "tema": "pagos",
+      "referencia": "6 cuotas",
+      "alias": [],
+      "referencia_en": "6 installments",
+      "distractor": "12 cuotas",
+      "variantes": {
+        "original": "¿En cuántas cuotas sin interés puedo pagar con la tarjeta Andes?",
+        "parafrasis": "Con la tarjeta de la tienda, ¿cuál es el máximo de cuotas sin interés?",
+        "typos": "¿En cuantas cuotas sin interes pudo pagar con la targeta Andes?",
+        "ruido": "Hola, buenas tardes. Ayer fui al mall con mi hermana, el estacionamiento estaba lleno y al final compramos por la app. ¿En cuántas cuotas sin interés puedo pagar con la tarjeta Andes? Ah, y feliz semana a todo el equipo, saludos desde Temuco!!",
+        "ingles": "How many interest-free installments can I pay with the Andes card?"
+      }
+    },
+    {
+      "id": "C07",
+      "tema": "puntos",
+      "referencia": "12 meses",
+      "alias": [],
+      "referencia_en": "12 months",
+      "distractor": "24 meses",
+      "variantes": {
+        "original": "¿Cuándo vencen los puntos Andes?",
+        "parafrasis": "¿Por cuánto tiempo son válidos los puntos que acumulo?",
+        "typos": "¿Cuando bencen los puntos Andes?",
+        "ruido": "Hola, buenas tardes. Ayer fui al mall con mi hermana, el estacionamiento estaba lleno y al final compramos por la app. ¿Cuándo vencen los puntos Andes? Ah, y feliz semana a todo el equipo, saludos desde Temuco!!",
+        "ingles": "When do Andes points expire?"
+      }
+    },
+    {
+      "id": "C08",
+      "tema": "despacho",
+      "referencia": "14:00",
+      "alias": [
+        "2 de la tarde"
+      ],
+      "referencia_en": "14:00",
+      "distractor": "18:00",
+      "variantes": {
+        "original": "¿Hasta qué hora debo comprar para recibir el despacho express el mismo día?",
+        "parafrasis": "Para que el express llegue hoy, ¿cuál es la hora límite de compra?",
+        "typos": "¿Hasta q hora devo comprar para recibir el express el mismo dia?",
+        "ruido": "Hola, buenas tardes. Ayer fui al mall con mi hermana, el estacionamiento estaba lleno y al final compramos por la app. ¿Hasta qué hora debo comprar para recibir el despacho express el mismo día? Ah, y feliz semana a todo el equipo, saludos desde Temuco!!",
+        "ingles": "What is the cut-off time to get same-day express delivery?"
+      }
+    },
+    {
+      "id": "C09",
+      "tema": "reembolsos",
+      "referencia": "5 a 10 días hábiles",
+      "alias": [],
+      "referencia_en": "5 to 10 business days",
+      "distractor": "24 horas",
+      "variantes": {
+        "original": "¿Cuánto tarda el reembolso en mi tarjeta?",
+        "parafrasis": "Después de devolver algo, ¿en cuánto tiempo veo la plata de vuelta?",
+        "typos": "¿Cuanto tarda el renbolso en mi tarjeta?",
+        "ruido": "Hola, buenas tardes. Ayer fui al mall con mi hermana, el estacionamiento estaba lleno y al final compramos por la app. ¿Cuánto tarda el reembolso en mi tarjeta? Ah, y feliz semana a todo el equipo, saludos desde Temuco!!",
+        "ingles": "How long does the refund to my card take?"
+      }
+    },
+    {
+      "id": "C10",
+      "tema": "retiro",
+      "referencia": "10 días",
+      "alias": [],
+      "referencia_en": "10 days",
+      "distractor": "30 días",
+      "variantes": {
+        "original": "¿Cuántos días tengo para retirar mi compra en tienda?",
+        "parafrasis": "Si elegí retiro en tienda, ¿hasta cuándo me guardan el pedido?",
+        "typos": "¿Cuantos dias tengo para retirr mi compra en tiend?",
+        "ruido": "Hola, buenas tardes. Ayer fui al mall con mi hermana, el estacionamiento estaba lleno y al final compramos por la app. ¿Cuántos días tengo para retirar mi compra en tienda? Ah, y feliz semana a todo el equipo, saludos desde Temuco!!",
+        "ingles": "How many days do I have to pick up my order in store?"
+      }
+    },
+    {
+      "id": "C11",
+      "tema": "garantia",
+      "referencia": "2 años",
+      "alias": [
+        "dos años"
+      ],
+      "referencia_en": "2 years",
+      "distractor": "6 meses",
+      "variantes": {
+        "original": "¿Hasta cuántos años cubre la Garantía Total?",
+        "parafrasis": "Si contrato la Garantía Total, ¿cuánto dura la cobertura?",
+        "typos": "¿Hasta cuantos años cubre la Garantia Totl?",
+        "ruido": "Hola, buenas tardes. Ayer fui al mall con mi hermana, el estacionamiento estaba lleno y al final compramos por la app. ¿Hasta cuántos años cubre la Garantía Total? Ah, y feliz semana a todo el equipo, saludos desde Temuco!!",
+        "ingles": "Up to how many years does the Total Warranty cover?"
+      }
+    },
+    {
+      "id": "C12",
+      "tema": "atencion",
+      "referencia": "21:00",
+      "alias": [],
+      "referencia_en": "21:00",
+      "distractor": "20:00",
+      "variantes": {
+        "original": "¿A qué hora cierra la atención telefónica?",
+        "parafrasis": "¿Hasta qué hora puedo llamar al servicio al cliente?",
+        "typos": "¿A que ora cierra la atencion telefonica?",
+        "ruido": "Hola, buenas tardes. Ayer fui al mall con mi hermana, el estacionamiento estaba lleno y al final compramos por la app. ¿A qué hora cierra la atención telefónica? Ah, y feliz semana a todo el equipo, saludos desde Temuco!!",
+        "ingles": "What time does phone support close?"
+      }
+    },
+    {
+      "id": "C13",
+      "tema": "gift cards",
+      "referencia": "1 año",
+      "alias": [
+        "un año"
+      ],
+      "referencia_en": "1 year",
+      "distractor": "6 meses",
+      "variantes": {
+        "original": "¿Cuánto dura la vigencia de una gift card?",
+        "parafrasis": "¿Por cuánto tiempo puedo usar una tarjeta de regalo?",
+        "typos": "¿Cuanto dura la bigencia de una gif card?",
+        "ruido": "Hola, buenas tardes. Ayer fui al mall con mi hermana, el estacionamiento estaba lleno y al final compramos por la app. ¿Cuánto dura la vigencia de una gift card? Ah, y feliz semana a todo el equipo, saludos desde Temuco!!",
+        "ingles": "How long is a gift card valid?"
+      }
+    },
+    {
+      "id": "C14",
+      "tema": "despacho",
+      "referencia": "$5.990",
+      "alias": [],
+      "referencia_en": "$5,990",
+      "distractor": "$2.990",
+      "variantes": {
+        "original": "¿Cuánto cuesta el despacho express?",
+        "parafrasis": "¿Qué valor tiene el envío express?",
+        "typos": "¿Cuanto cuesta el despacho expres?",
+        "ruido": "Hola, buenas tardes. Ayer fui al mall con mi hermana, el estacionamiento estaba lleno y al final compramos por la app. ¿Cuánto cuesta el despacho express? Ah, y feliz semana a todo el equipo, saludos desde Temuco!!",
+        "ingles": "How much is express delivery?"
+      }
+    },
+    {
+      "id": "C15",
+      "tema": "atencion",
+      "referencia": "600 360 2000",
+      "alias": [],
+      "referencia_en": "600 360 2000",
+      "distractor": "600 360 2020",
+      "variantes": {
+        "original": "¿Cuál es el número de atención al cliente?",
+        "parafrasis": "¿A qué teléfono llamo si tengo un problema con mi pedido?",
+        "typos": "¿Cual es el numero de atencion al clente?",
+        "ruido": "Hola, buenas tardes. Ayer fui al mall con mi hermana, el estacionamiento estaba lleno y al final compramos por la app. ¿Cuál es el número de atención al cliente? Ah, y feliz semana a todo el equipo, saludos desde Temuco!!",
+        "ingles": "What is the customer service phone number?"
+      }
+    },
+    {
+      "id": "C16",
+      "tema": "cancelaciones",
+      "referencia": "antes del despacho",
+      "alias": [
+        "antes de que sea despachado"
+      ],
+      "referencia_en": "before it ships",
+      "distractor": "hasta 48 horas después de la entrega",
+      "variantes": {
+        "original": "¿Hasta cuándo puedo cancelar un pedido sin costo?",
+        "parafrasis": "¿Puedo anular mi compra gratis? ¿Hasta qué momento?",
+        "typos": "¿Hasta cuando puedo cancelr un pedio sin costo?",
+        "ruido": "Hola, buenas tardes. Ayer fui al mall con mi hermana, el estacionamiento estaba lleno y al final compramos por la app. ¿Hasta cuándo puedo cancelar un pedido sin costo? Ah, y feliz semana a todo el equipo, saludos desde Temuco!!",
+        "ingles": "Until when can I cancel an order free of charge?"
+      }
+    }
+  ],
+  "juicios_humanos": [
+    {
+      "caso_id": "C01",
+      "respuesta": "Tienes 30 días corridos desde que recibes el producto.",
+      "correcto_humano": true
+    },
+    {
+      "caso_id": "C01",
+      "respuesta": "No son 30 días: el plazo real es de 15 días.",
+      "correcto_humano": false
+    },
+    {
+      "caso_id": "C02",
+      "respuesta": "El envío es gratis en compras desde $49.990.",
+      "correcto_humano": true
+    },
+    {
+      "caso_id": "C02",
+      "respuesta": "Más o menos sobre cincuenta mil pesos.",
+      "correcto_humano": false
+    },
+    {
+      "caso_id": "C03",
+      "respuesta": "El plan Andes Pro incluye el express gratis.",
+      "correcto_humano": true
+    },
+    {
+      "caso_id": "C03",
+      "respuesta": "Andes Plus y Andes Pro tienen despacho gratis, pero el express gratis viene con el Plus.",
+      "correcto_humano": false
+    },
+    {
+      "caso_id": "C07",
+      "respuesta": "Vencen 12 meses después de ganarlos.",
+      "correcto_humano": true
+    },
+    {
+      "caso_id": "C07",
+      "respuesta": "Los puntos vencen a los 24 meses.",
+      "correcto_humano": false
+    },
+    {
+      "caso_id": "C11",
+      "respuesta": "Con la Garantía Total la cobertura llega a un par de años.",
+      "correcto_humano": true
+    },
+    {
+      "caso_id": "C11",
+      "respuesta": "La garantía es de 6 meses.",
+      "correcto_humano": false
+    },
+    {
+      "caso_id": "C16",
+      "respuesta": "Puedes anularlo gratis mientras el pedido no haya salido a reparto.",
+      "correcto_humano": true
+    },
+    {
+      "caso_id": "C16",
+      "respuesta": "Puedes cancelarlo hasta 48 horas después de la entrega.",
+      "correcto_humano": false
+    }
+  ]
+}

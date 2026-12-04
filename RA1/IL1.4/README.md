@@ -36,7 +36,11 @@ Este módulo se centra en un aspecto crítico del desarrollo de sistemas de IA: 
         - Ejecutar evaluadores automáticos para medir la calidad del sistema.
         - Analizar los resultados para identificar puntos débiles.
 
-4.  **`presentacion.md`**
+4.  **`3-evaluacion-rag-deepeval.ipynb`**
+    - **Descripción**: Reconstruye el RAG de `RA1/IL1.3/4-vector-rag.ipynb` y lo evalúa con *context precision*, *context recall*, *faithfulness* y *answer relevancy* (definiciones de RAGAS), incluido un caso alucinado. Corre sin clave en modo simulado. La sección de **DeepEval** es opcional: `uv run --with deepeval==4.3.7 jupyter lab` (no está en `uv.lock` porque fija `click<8.4`).
+    - **Actividades**: Comparar métricas de recuperación y de generación, escribir una métrica propia de DeepEval y ver cómo su umbral hace fallar la CI (`tests/ra1/test_rag_deepeval.py`).
+
+5.  **`presentacion.md`**
     - **Descripción**: Documento de apoyo que resume los conceptos teóricos y los pasos prácticos cubiertos en las actividades. Úsalo como guía de referencia rápida y para consolidar tu aprendizaje.
 
 ## Proveedores usados en este módulo
