@@ -38,3 +38,9 @@ node_modules/
 *.log
 *.tmp
 *.cache
+
+# Archivos que generan los notebooks y scripts al ejecutarse (trazas, métricas, CSV)
+salidas/
+
+# Material de planificación institucional: no se versiona (ver docs/mapa_curso.md)
+main_files/
