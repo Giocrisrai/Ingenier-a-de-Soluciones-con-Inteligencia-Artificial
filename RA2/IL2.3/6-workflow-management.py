@@ -22,7 +22,6 @@ pruebas pasan. Es fundamental para ETL, pipelines de ML, y automatización.
 from typing import Dict, List, Any, Callable, Set
 from dataclasses import dataclass, field
 from enum import Enum
-import os
 import time
 from datetime import datetime
 
@@ -288,7 +287,7 @@ class WorkflowManager:
         failed_count = len(failed)
         skipped_count = sum(1 for t in self.tasks.values() if t.status == TaskStatus.SKIPPED)
         
-        print(f"\n📈 Estadísticas:")
+        print("\n📈 Estadísticas:")
         print(f"   Total de tareas: {total}")
         print(f"   ✅ Completadas: {completed_count} ({completed_count/total*100:.1f}%)")
         print(f"   ❌ Fallidas: {failed_count} ({failed_count/total*100:.1f}%)")
@@ -296,7 +295,7 @@ class WorkflowManager:
         print(f"   ⏱️  Tiempo total: {total_time:.2f}s")
         
         # Detalle por tarea
-        print(f"\n📋 Detalle de Tareas:")
+        print("\n📋 Detalle de Tareas:")
         for task in self.tasks.values():
             status_icon = {
                 TaskStatus.COMPLETED: "✅",

@@ -13,7 +13,7 @@ import ast
 import re
 import time
 from dataclasses import dataclass, field
-from typing import List, Optional
+from typing import List
 
 
 # --- Evaluacion matematica segura (AST validado antes de evaluar) ---

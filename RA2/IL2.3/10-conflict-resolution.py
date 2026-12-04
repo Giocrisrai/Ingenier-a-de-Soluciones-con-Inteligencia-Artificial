@@ -19,10 +19,9 @@ tienen objetivos diferentes o compiten por recursos limitados. Aprender
 a resolverlos es crucial para mantener la armonía del sistema.
 """
 
-from typing import Dict, List, Any, Optional
+from typing import Dict, List, Optional
 from dataclasses import dataclass
 from enum import Enum
-import os
 
 from _demo_utils import pause_demo
 
@@ -180,7 +179,7 @@ class ConflictResolver:
     
     def detect_all_conflicts(self) -> List[Conflict]:
         """Detecta todos los conflictos en el sistema"""
-        print(f"\n🔍 Detectando conflictos...")
+        print("\n🔍 Detectando conflictos...")
         
         detected_conflicts = []
         
@@ -194,7 +193,7 @@ class ConflictResolver:
                 print(f"      Agentes: {', '.join([self.agents[aid].name for aid in conflict.agents_involved])}")
         
         if not detected_conflicts:
-            print(f"   ✅ No se detectaron conflictos")
+            print("   ✅ No se detectaron conflictos")
         
         return detected_conflicts
     
@@ -246,7 +245,7 @@ class ConflictResolver:
         involved_agents = [self.agents[aid] for aid in conflict.agents_involved]
         
         # Estrategia: turnos alternados
-        print(f"   Estrategia: Turnos alternados")
+        print("   Estrategia: Turnos alternados")
         print(f"   Turno 1: {involved_agents[0].name}")
         
         if len(involved_agents) > 1:
@@ -273,7 +272,7 @@ class ConflictResolver:
         
         involved_agents = [self.agents[aid] for aid in conflict.agents_involved]
         
-        print(f"   Estrategia: Compartir recurso o dividir tiempo")
+        print("   Estrategia: Compartir recurso o dividir tiempo")
         
         # Simular división del recurso/tiempo
         for i, agent in enumerate(involved_agents):
@@ -371,21 +370,21 @@ class ConflictResolver:
     def generate_report(self):
         """Genera reporte de conflictos"""
         print(f"\n\n{'='*70}")
-        print(f"📊 REPORTE DE RESOLUCIÓN DE CONFLICTOS")
+        print("📊 REPORTE DE RESOLUCIÓN DE CONFLICTOS")
         print(f"{'='*70}")
         
         total = len(self.conflicts)
         resolved = sum(1 for c in self.conflicts if c.resolved)
         unresolved = total - resolved
         
-        print(f"\n📈 Estadísticas:")
+        print("\n📈 Estadísticas:")
         print(f"   Total de conflictos: {total}")
         print(f"   ✅ Resueltos: {resolved} ({resolved/total*100:.1f}%)" if total > 0 else "   ✅ Resueltos: 0")
         print(f"   ⏳ Pendientes: {unresolved}")
         
         # Detalles por conflicto
         if self.conflicts:
-            print(f"\n📋 Detalle de Conflictos:")
+            print("\n📋 Detalle de Conflictos:")
             for conflict in self.conflicts:
                 status = "✅ Resuelto" if conflict.resolved else "⏳ Pendiente"
                 print(f"\n   {conflict.id}: {conflict.description}")
@@ -396,13 +395,13 @@ class ConflictResolver:
                     print(f"      Resolución: {conflict.resolution}")
         
         # Estado de recursos
-        print(f"\n📦 Estado de Recursos:")
+        print("\n📦 Estado de Recursos:")
         for resource, available in self.resources.items():
             status = "🟢 Disponible" if available else "🔴 En uso"
             print(f"   {resource}: {status}")
         
         # Estado de agentes
-        print(f"\n👥 Estado de Agentes:")
+        print("\n👥 Estado de Agentes:")
         for agent in self.agents.values():
             print(f"   {agent.name} (Prioridad: {agent.priority})")
             print(f"      Recursos: {', '.join(agent.resources) if agent.resources else 'Ninguno'}")
@@ -437,12 +436,12 @@ def demo_resource_competition():
     resolver.agents["a2"].request_resource("GPU_1")
     resolver.agents["a3"].request_resource("GPU_1")
     
-    print(f"   Alpha solicita GPU_1")
-    print(f"   Beta solicita GPU_1")
-    print(f"   Gamma solicita GPU_1")
+    print("   Alpha solicita GPU_1")
+    print("   Beta solicita GPU_1")
+    print("   Gamma solicita GPU_1")
     
     # Detectar conflictos
-    conflicts = resolver.detect_all_conflicts()
+    resolver.detect_all_conflicts()
     
     # Resolver por prioridad
     resolver.resolve_all_conflicts(ResolutionStrategy.PRIORITY_BASED)

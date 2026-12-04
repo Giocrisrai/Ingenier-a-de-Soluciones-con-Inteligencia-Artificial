@@ -18,10 +18,9 @@ cada agente tiene sus propios objetivos. Similar a negociaciones del mundo
 real: salarios, contratos, recursos compartidos, etc.
 """
 
-from typing import Dict, List, Any, Optional
+from typing import Dict, Any, Optional
 from dataclasses import dataclass
 from enum import Enum
-import os
 
 from _demo_utils import pause_demo
 
@@ -254,7 +253,7 @@ class Negotiation:
         self.final_agreement: Optional[Offer] = None
         self.negotiation_history = []
         
-        print(f"\n💼 Negociación iniciada:")
+        print("\n💼 Negociación iniciada:")
         print(f"   Participantes: {agent1.name} vs {agent2.name}")
         print(f"   Máx. rondas: {max_rounds}")
     
@@ -266,10 +265,9 @@ class Negotiation:
             Resultado de la negociación
         """
         print(f"\n{'='*70}")
-        print(f"🤝 PROCESO DE NEGOCIACIÓN")
+        print("🤝 PROCESO DE NEGOCIACIÓN")
         print(f"{'='*70}")
         
-        last_offer_a1 = None
         last_offer_a2 = None
         
         while self.current_round < self.max_rounds and self.status == NegotiationStatus.IN_PROGRESS:
@@ -298,7 +296,6 @@ class Negotiation:
                 print(f"\n🎉 ¡ACUERDO ALCANZADO en ronda {self.current_round}!")
                 break
             
-            last_offer_a1 = offer_a1
             last_offer_a2 = offer_a2
             
             # Guardar en historial
@@ -317,7 +314,7 @@ class Negotiation:
     def _generate_result(self) -> Dict[str, Any]:
         """Genera resultado de la negociación"""
         print(f"\n\n{'='*70}")
-        print(f"📊 RESULTADO DE NEGOCIACIÓN")
+        print("📊 RESULTADO DE NEGOCIACIÓN")
         print(f"{'='*70}")
         
         result = {
@@ -339,15 +336,15 @@ class Negotiation:
             result["agent2_utility"] = util_a2
             
             print(f"\nAcuerdo final: {self.final_agreement.terms}")
-            print(f"\nUtilidades:")
+            print("\nUtilidades:")
             print(f"   {self.agent1.name}: {util_a1:.1f}")
             print(f"   {self.agent2.name}: {util_a2:.1f}")
             print(f"   Total combinado: {util_a1 + util_a2:.1f}")
         else:
-            print(f"\n❌ No se alcanzó acuerdo")
+            print("\n❌ No se alcanzó acuerdo")
         
         # Análisis de estrategias
-        print(f"\nEstrategias usadas:")
+        print("\nEstrategias usadas:")
         print(f"   {self.agent1.name}: {self.agent1.strategy.value}")
         print(f"   {self.agent2.name}: {self.agent2.strategy.value}")
         

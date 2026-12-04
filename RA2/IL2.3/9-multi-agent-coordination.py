@@ -18,10 +18,9 @@ trabajar juntos hacia un objetivo común. Similar a cómo un equipo humano se
 coordina mediante reuniones, mensajes y acuerdos.
 """
 
-from typing import Dict, List, Any, Callable
+from typing import Dict, List, Any
 from dataclasses import dataclass, field
 from enum import Enum
-import os
 import time
 from collections import defaultdict
 
@@ -298,7 +297,7 @@ class Coordinator:
             "percentage_for": (votes["accept"] / total * 100) if total > 0 else 0
         }
         
-        print(f"\n📊 Resultado:")
+        print("\n📊 Resultado:")
         print(f"   A favor: {votes['accept']} ({result['percentage_for']:.1f}%)")
         print(f"   En contra: {votes['reject']}")
         print(f"   Consenso: {'✅ SÍ' if consensus else '❌ NO'}")
@@ -308,11 +307,11 @@ class Coordinator:
     def generate_communication_report(self):
         """Genera reporte de comunicación"""
         print(f"\n\n{'='*70}")
-        print(f"📊 REPORTE DE COMUNICACIÓN")
+        print("📊 REPORTE DE COMUNICACIÓN")
         print(f"{'='*70}")
         
         # Estadísticas generales
-        print(f"\n📈 Estadísticas Generales:")
+        print("\n📈 Estadísticas Generales:")
         print(f"   Total de mensajes: {len(self.message_log)}")
         print(f"   Agentes registrados: {len(self.agents)}")
         
@@ -321,12 +320,12 @@ class Coordinator:
         for msg in self.message_log:
             type_counts[msg.type.value] += 1
         
-        print(f"\n📨 Mensajes por Tipo:")
+        print("\n📨 Mensajes por Tipo:")
         for msg_type, count in sorted(type_counts.items()):
             print(f"   {msg_type}: {count}")
         
         # Actividad por agente
-        print(f"\n👥 Actividad por Agente:")
+        print("\n👥 Actividad por Agente:")
         agent_stats = defaultdict(lambda: {"sent": 0, "received": 0})
         
         for msg in self.message_log:

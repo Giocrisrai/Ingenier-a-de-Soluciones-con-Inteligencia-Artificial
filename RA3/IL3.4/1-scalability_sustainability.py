@@ -9,9 +9,8 @@ Ejecutar: python 1-scalability_sustainability.py
 """
 
 import hashlib
-import time
 import random
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from typing import List, Optional, Dict
 
 

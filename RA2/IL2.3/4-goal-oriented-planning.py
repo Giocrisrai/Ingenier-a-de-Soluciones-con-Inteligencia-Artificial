@@ -19,9 +19,8 @@ de tareas con pasos bien definidos.
 """
 
 # Opcional: .env para extensiones futuras con LLM (esta demo no llama al modelo).
-from typing import Set, List, Dict, Any, Tuple
+from typing import Set, List
 from dataclasses import dataclass
-import os
 
 from _demo_utils import pause_demo
 
@@ -102,7 +101,7 @@ class GoalOrientedPlanner:
         Returns:
             Lista de acciones que llevan del estado inicial al objetivo
         """
-        print(f"\n\n🔍 Iniciando búsqueda hacia atrás...")
+        print("\n\n🔍 Iniciando búsqueda hacia atrás...")
         print("=" * 70)
         
         # Lista de sub-objetivos a alcanzar (empezando por el objetivo final)
@@ -119,7 +118,7 @@ class GoalOrientedPlanner:
             
             # Si el objetivo actual ya está satisfecho, pasar al siguiente
             if current_goal.issubset(self.initial_state):
-                print(f"✅ Sub-objetivo ya satisfecho")
+                print("✅ Sub-objetivo ya satisfecho")
                 goals.pop()
                 continue
             
@@ -146,7 +145,7 @@ class GoalOrientedPlanner:
                     break
             
             if not action_found:
-                print(f"   ❌ No se encontró acción aplicable")
+                print("   ❌ No se encontró acción aplicable")
                 return []
             
             # Límite de seguridad
@@ -163,7 +162,7 @@ class GoalOrientedPlanner:
         Returns:
             Lista de acciones que llevan del estado inicial al objetivo
         """
-        print(f"\n\n🔍 Iniciando búsqueda hacia adelante...")
+        print("\n\n🔍 Iniciando búsqueda hacia adelante...")
         print("=" * 70)
         
         current_state = self.initial_state.copy()
@@ -236,7 +235,7 @@ class GoalOrientedPlanner:
             print(f"   Estado antes: {sorted(current_state)}")
             
             if not action.applicable(current_state):
-                print(f"   ❌ ERROR: Acción no aplicable")
+                print("   ❌ ERROR: Acción no aplicable")
                 return
             
             current_state = action.apply(current_state)
@@ -247,7 +246,7 @@ class GoalOrientedPlanner:
             print(f"   ✅ Completado (Costo: {action.cost})")
         
         # Verificar si se alcanzó el objetivo
-        print(f"\n\n📊 Resultado Final:")
+        print("\n\n📊 Resultado Final:")
         print("=" * 70)
         print(f"Estado final: {sorted(current_state)}")
         print(f"Estado objetivo: {sorted(self.goal_state)}")
