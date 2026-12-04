@@ -197,7 +197,7 @@ cross-encoder y la API de Wikipedia en vivo, y Phoenix/Langfuse reales. Conviene
 
 ### 6.5 Pendiente
 
-- IL1.3 (arquitectura RAG): falta una sección "pipeline RAG" en `RA2/IL2.4/0-arquitectura-ra2.md`.
+- ~~IL1.3 (arquitectura RAG)~~ hecho: sección 4 "Pipeline RAG" en `RA2/IL2.4/0-arquitectura-ra2.md`.
 - Propuestas de la revisión sin hacer: plan-and-execute con replanificación y `interrupt()` (P7),
   structured outputs en los notebooks de IL1.2 (P2), guardrails con modelo (P4), otro framework
   (Pydantic AI / smolagents), Grafana + Prometheus.

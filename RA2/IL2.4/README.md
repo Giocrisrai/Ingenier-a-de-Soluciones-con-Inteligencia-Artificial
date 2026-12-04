@@ -18,7 +18,7 @@ genericos": el vocabulario es el de IL2.1–IL2.3.
 
 | Archivo | Descripcion |
 |---------|-------------|
-| [0-arquitectura-ra2.md](0-arquitectura-ra2.md) | Plantilla del entregable: ADR, vista C4, contratos, checklist. Empieza por aqui. |
+| [0-arquitectura-ra2.md](0-arquitectura-ra2.md) | Plantilla del entregable: ADR, vista C4, contratos, checklist y seccion 4 "Pipeline RAG" (diagrama, decisiones, riesgos, ADR). Empieza por aqui. |
 | [1-architecture_example.py](1-architecture_example.py) | Arquitectura en capas. `AgenteOrquestador` es un supervisor **sin LLM** (clasifica → tool). Incluye autotest. |
 | [2-best_practices.py](2-best_practices.py) | Config desde entorno, validacion, backoff, `ResultadoOperacion`. API simulada (no gasta Groq). |
 | [presentacion.md](presentacion.md) | Slides: capas, grafo RA2, testing, deploy, puente a RA3. |

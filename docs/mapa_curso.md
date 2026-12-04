@@ -56,7 +56,7 @@ en modo simulado (así lo prueba la CI); con clave usa Groq de verdad.
 |---|---|---|
 | IL1.1 prompts | completa | — (salida estructurada con Pydantic aparece en los jueces de IL1.4/IL3.1 y en el enrutador de IL1.3) |
 | IL1.2 RAG interno + externo | completa | `RA1/IL1.3/5-rag-hibrido-externo.ipynb` |
-| IL1.3 arquitectura y control de contexto | parcial | control de contexto en `5-rag-hibrido-externo.ipynb`; falta una sección "pipeline RAG" en la plantilla C4/ADR |
+| IL1.3 arquitectura y control de contexto | completa | control de contexto en `5-rag-hibrido-externo.ipynb`; sección 4 "Pipeline RAG" de `RA2/IL2.4/0-arquitectura-ra2.md` (diagrama, decisiones, riesgos, ADR) |
 | IL1.4 justificación y limitaciones | completa | `RA1/IL1.4/3-evaluacion-rag-deepeval.ipynb` (métricas RAG, juez LLM, umbrales) |
 | IL2.1 agentes con herramientas | completa | — |
 | IL2.2 memoria y recuperación | completa | `RA2/IL2.2/4-memoria-largo-plazo.ipynb`, `5-mcp-real.ipynb` |
