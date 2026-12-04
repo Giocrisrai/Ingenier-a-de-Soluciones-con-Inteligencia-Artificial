@@ -11,7 +11,10 @@ from datetime import datetime
 from pathlib import Path
 import pandas as pd
 import numpy as np
-from groq import Groq
+from functools import cache
+
+from groq import Groq, RateLimitError as CuotaGroq
+from openai import OpenAI, RateLimitError as CuotaOpenAI
 from sklearn.metrics.pairwise import cosine_similarity
 import plotly.express as px
 
@@ -55,6 +58,42 @@ EMBEDDING_MODEL = MODELO_EMBEDDINGS
 # Credenciales: desde .env (igual que en los notebooks IL1.2 / IL1.3)
 # El cliente Groq() lee GROQ_API_KEY del entorno automáticamente.
 groq_api_key = os.getenv("GROQ_API_KEY")
+
+# --- Modelos gratuitos con respaldo (SDK crudo) -------------------------------
+# La capa gratuita de Groq tiene cuota POR MODELO (200K tokens/día). completar()
+# recibe lo mismo que cliente.chat.completions.create(...) y, si el modelo responde
+# 429 (cuota agotada), repite la llamada con el siguiente modelo gratuito.
+# Mistral es opcional: solo entra si definiste MISTRAL_API_KEY (2 peticiones/min).
+CUOTA_AGOTADA = (CuotaGroq, CuotaOpenAI)
+# Parámetros propios de Groq que Mistral rechaza (extra_body aquí solo lleva reasoning_effort).
+SOLO_GROQ = ("reasoning_effort", "reasoning_format", "include_reasoning", "service_tier", "extra_body")
+
+
+@cache
+def proveedores_gratuitos(primero):
+    """Pares (cliente, modelo) en orden de preferencia. `max_retries=1` en Groq es a
+    propósito: un 429 de cuota diaria no se arregla reintentando."""
+    groq = Groq(max_retries=1)
+    pares = [(groq, m) for m in dict.fromkeys([primero, "openai/gpt-oss-120b", "openai/gpt-oss-20b"])]
+    if os.getenv("MISTRAL_API_KEY"):  # Mistral habla el protocolo de OpenAI
+        mistral = OpenAI(base_url="https://api.mistral.ai/v1", api_key=os.environ["MISTRAL_API_KEY"], max_retries=6)
+        pares += [(mistral, m) for m in ("ministral-14b-latest", "ministral-8b-latest", "ministral-3b-latest")]
+    return pares
+
+
+def completar(**kwargs):
+    """Como cliente.chat.completions.create(**kwargs), con respaldo ante un 429."""
+    for cliente_llm, modelo in proveedores_gratuitos(kwargs["model"]):
+        params = {**kwargs, "model": modelo}
+        if not isinstance(cliente_llm, Groq):  # parámetros que Mistral no acepta
+            params = {k: v for k, v in params.items() if k not in SOLO_GROQ}
+        try:
+            return cliente_llm.chat.completions.create(**params)
+        except CUOTA_AGOTADA as error:
+            ultimo_error = error
+            print(f"[respaldo] {modelo} sin cuota; pruebo el siguiente modelo")
+    raise ultimo_error
+
 
 logger = logging.getLogger("evaluation_rag")
 _LOG_FILE = Path(__file__).resolve().parent / "1-evaluation-rag.run.log"
@@ -191,7 +230,7 @@ Responde SOLO con el número:"""
     try:
         logger.debug("evaluate_faithfulness: llamada API chat model=%s", CHAT_MODEL)
         t0 = time.monotonic()
-        result = client.chat.completions.create(
+        result = completar(
             model=CHAT_MODEL,
             messages=[{"role": "user", "content": eval_prompt}],
             temperature=0.1,
@@ -227,7 +266,7 @@ Responde SOLO con el número:"""
     try:
         logger.debug("evaluate_relevance: llamada API")
         t0 = time.monotonic()
-        result = client.chat.completions.create(
+        result = completar(
             model=CHAT_MODEL,
             messages=[{"role": "user", "content": eval_prompt}],
             temperature=0.1,
@@ -259,7 +298,7 @@ Responde SOLO 'SI' o 'NO':"""
         
         try:
             t0 = time.monotonic()
-            result = client.chat.completions.create(
+            result = completar(
                 model=CHAT_MODEL,
                 messages=[{"role": "user", "content": eval_prompt}],
                 temperature=0.1,
@@ -369,7 +408,7 @@ Responde basándote únicamente en el contexto proporcionado."""
             len(context),
         )
         t_api = time.monotonic()
-        response = client.chat.completions.create(
+        response = completar(
             model=CHAT_MODEL,
             messages=[{"role": "user", "content": prompt}],
             temperature=0.7,

@@ -17,6 +17,7 @@ import uuid
 
 from dotenv import load_dotenv
 from langchain.agents import create_agent
+from langchain.agents.middleware import ModelFallbackMiddleware
 from langchain_core.tools import tool
 from langchain_groq import ChatGroq
 from langgraph.checkpoint.memory import InMemorySaver
@@ -41,8 +42,38 @@ def calculadora(expresion: str) -> str:
 
 
 modelo = os.getenv("GROQ_MODEL_FAST", "openai/gpt-oss-20b")
-llm = ChatGroq(model=modelo, temperature=0, reasoning_effort="low")
-agente = create_agent(model=llm, tools=[calculadora], checkpointer=InMemorySaver())
+
+# --- Modelos gratuitos con respaldo -------------------------------------------
+# La capa gratuita de Groq tiene cuota POR MODELO (200K tokens/día). Si un modelo
+# responde 429 (cuota agotada), ModelFallbackMiddleware pasa al siguiente de la lista.
+# Mistral es opcional: solo entra si definiste MISTRAL_API_KEY (2 peticiones/min).
+
+
+def modelos_gratuitos(primero=modelo, reasoning_effort="low", **params):
+    """Modelos gratuitos en orden de preferencia: [principal, respaldo1, ...].
+
+    `params` (temperature, max_tokens…) van a todos; `reasoning_effort` solo a Groq,
+    porque Mistral no lo acepta. `max_retries=1` en Groq es a propósito: un 429 de
+    cuota diaria no se arregla reintentando, hay que cambiar de modelo.
+    """
+    groq = dict.fromkeys([primero, "openai/gpt-oss-120b", "openai/gpt-oss-20b"])
+    modelos = [ChatGroq(model=m, reasoning_effort=reasoning_effort, max_retries=1, **params) for m in groq]
+    if os.getenv("MISTRAL_API_KEY"):
+        from langchain_openai import ChatOpenAI  # Mistral habla el mismo protocolo que OpenAI
+
+        modelos += [
+            ChatOpenAI(model=m, base_url="https://api.mistral.ai/v1",
+                       api_key=os.environ["MISTRAL_API_KEY"], max_retries=6, **params)
+            for m in ("ministral-14b-latest", "ministral-8b-latest", "ministral-3b-latest")
+        ]
+    return modelos
+
+
+
+llm, *respaldos = modelos_gratuitos(temperature=0)
+# Si el modelo responde 429 (cuota agotada), el middleware prueba el siguiente gratuito.
+agente = create_agent(model=llm, tools=[calculadora], checkpointer=InMemorySaver(),
+                      middleware=[ModelFallbackMiddleware(*respaldos)])
 
 thread_id = f"obs-{uuid.uuid4().hex[:8]}"
 consulta = "Cuanto es 55 + 1020? Usa la calculadora."
@@ -70,6 +101,9 @@ final = mensajes[-1].content if mensajes else ""
 print(f"Duracion total: {duracion_ms:.0f} ms")
 print(f"Mensajes en el hilo: {len(mensajes)} → {roles}")
 print(f"Tools disparadas: {herramientas or '(ninguna)'}")
+# Con respaldo, el modelo que respondió puede no ser el configurado: hay que registrarlo.
+respondieron = sorted({m.response_metadata.get("model_name", "?") for m in mensajes if type(m).__name__ == "AIMessage"})
+print(f"Modelos que respondieron: {respondieron}")
 print(f"Respuesta: {final[:400]}")
 print()
 print("Que anotar en el ADR (IL2.4) / LangSmith (IL3.2):")

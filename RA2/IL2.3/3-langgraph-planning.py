@@ -17,8 +17,11 @@ import os
 
 from dotenv import load_dotenv
 from langchain.agents import create_agent
+from langchain.agents.middleware import ModelFallbackMiddleware
 from langchain_core.tools import tool
+from groq import RateLimitError as CuotaGroq
 from langchain_groq import ChatGroq
+from openai import RateLimitError as CuotaOpenAI
 
 load_dotenv()
 
@@ -26,11 +29,43 @@ if not os.getenv("GROQ_API_KEY"):
     print("❌ GROQ_API_KEY no está configurada. Verifica tu archivo .env")
     raise SystemExit(1)
 
-llm = ChatGroq(
-    model=os.getenv("GROQ_MODEL", "openai/gpt-oss-120b"),
-    temperature=0,
-    reasoning_effort="low",
-)
+MODELO = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
+
+# --- Modelos gratuitos con respaldo -------------------------------------------
+# La capa gratuita de Groq tiene cuota POR MODELO (200K tokens/día). Si un modelo
+# responde 429 (cuota agotada), LangChain pasa al siguiente de la lista.
+# Mistral es opcional: solo entra si definiste MISTRAL_API_KEY (2 peticiones/min).
+
+CUOTA_AGOTADA = (CuotaGroq, CuotaOpenAI)
+
+
+def modelos_gratuitos(primero=MODELO, reasoning_effort="low", **params):
+    """Modelos gratuitos en orden de preferencia: [principal, respaldo1, ...].
+
+    `params` (temperature, max_tokens…) van a todos; `reasoning_effort` solo a Groq,
+    porque Mistral no lo acepta. `max_retries=1` en Groq es a propósito: un 429 de
+    cuota diaria no se arregla reintentando, hay que cambiar de modelo.
+    """
+    groq = dict.fromkeys([primero, "openai/gpt-oss-120b", "openai/gpt-oss-20b"])
+    modelos = [ChatGroq(model=m, reasoning_effort=reasoning_effort, max_retries=1, **params) for m in groq]
+    if os.getenv("MISTRAL_API_KEY"):
+        from langchain_openai import ChatOpenAI  # Mistral habla el mismo protocolo que OpenAI
+
+        modelos += [
+            ChatOpenAI(model=m, base_url="https://api.mistral.ai/v1",
+                       api_key=os.environ["MISTRAL_API_KEY"], max_retries=6, **params)
+            for m in ("ministral-14b-latest", "ministral-8b-latest", "ministral-3b-latest")
+        ]
+    return modelos
+
+
+def llm_con_respaldo(primero=MODELO, **params):
+    """Un chat que, si el modelo principal responde 429, pasa al siguiente gratuito."""
+    principal, *respaldos = modelos_gratuitos(primero, **params)
+    return principal.with_fallbacks(respaldos, exceptions_to_handle=CUOTA_AGOTADA)
+
+
+llm, *respaldos = modelos_gratuitos(temperature=0)
 
 
 @tool
@@ -59,6 +94,8 @@ def calculadora(expresion: str) -> str:
 agente = create_agent(
     model=llm,
     tools=[pasos_cafe, calculadora],
+    # Si el modelo responde 429 (cuota agotada), prueba el siguiente modelo gratuito.
+    middleware=[ModelFallbackMiddleware(*respaldos)],
     system_prompt=(
         "Eres un asistente que usa herramientas cuando necesita un procedimiento "
         "o un cálculo. No inventes números: usa la calculadora."

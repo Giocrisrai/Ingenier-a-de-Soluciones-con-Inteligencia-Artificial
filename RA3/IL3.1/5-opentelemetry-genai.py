@@ -61,6 +61,7 @@ from langchain.agents import create_agent
 from langchain.agents.middleware import (
     AgentMiddleware,
     ModelCallLimitMiddleware,
+    ModelFallbackMiddleware,
     ToolCallLimitMiddleware,
     ToolRetryMiddleware,
 )
@@ -175,6 +176,11 @@ def nombre_modelo(modelo: Any) -> str:
     return getattr(modelo, "model_name", None) or getattr(modelo, "model", None) or type(modelo).__name__
 
 
+def proveedor_de(modelo: Any) -> str:
+    """gen_ai.provider.name: con respaldo, una misma petición puede pasar por dos proveedores."""
+    return "mistral_ai" if "mistral" in str(getattr(modelo, "openai_api_base", "") or "") else PROVEEDOR
+
+
 class MiddlewareOTel(AgentMiddleware):
     """Abre spans `chat <modelo>` y `execute_tool <herramienta>` con atributos gen_ai.*."""
 
@@ -186,7 +192,7 @@ class MiddlewareOTel(AgentMiddleware):
         modelo = nombre_modelo(request.model)
         with self.tracer.start_as_current_span(f"chat {modelo}", kind=SpanKind.CLIENT) as span:
             span.set_attribute(GA.GEN_AI_OPERATION_NAME, "chat")
-            span.set_attribute(GA.GEN_AI_PROVIDER_NAME, PROVEEDOR)
+            span.set_attribute(GA.GEN_AI_PROVIDER_NAME, proveedor_de(request.model))
             span.set_attribute(GA.GEN_AI_REQUEST_MODEL, modelo)
             temperatura = getattr(request.model, "temperature", None)
             if temperatura is not None:
@@ -338,17 +344,45 @@ class LLMSimuladoSoporte(BaseChatModel):
         return ChatResult(generations=[ChatGeneration(message=mensaje)])
 
 
-def crear_llm(simulado: bool, escenario: str, semilla: int):
-    if simulado:
-        return LLMSimuladoSoporte(escenario=escenario, semilla=semilla)
+def modelos_gratuitos(primero: str, **params) -> list[BaseChatModel]:
+    """Modelos gratuitos en orden de preferencia: [principal, respaldo1, ...].
+
+    La capa gratuita de Groq tiene cuota POR MODELO (200K tokens/día); si uno responde 429,
+    ModelFallbackMiddleware prueba el siguiente. Mistral solo entra si hay MISTRAL_API_KEY
+    (2 peticiones/min). `reasoning_effort` va solo a Groq: Mistral no lo acepta.
+    `max_retries=0` en Groq: aquí queremos ver cada fallo como un span, no esconderlo en reintentos.
+    """
     from langchain_groq import ChatGroq
 
-    return ChatGroq(model=os.getenv("GROQ_MODEL_FAST", "openai/gpt-oss-20b"), temperature=0.2,
-                    reasoning_effort="low", max_retries=0)
+    groq = dict.fromkeys([primero, "openai/gpt-oss-120b", "openai/gpt-oss-20b"])
+    modelos: list[BaseChatModel] = [
+        ChatGroq(model=m, reasoning_effort="low", max_retries=0, **params) for m in groq
+    ]
+    if os.getenv("MISTRAL_API_KEY"):
+        from langchain_openai import ChatOpenAI  # Mistral habla el mismo protocolo que OpenAI
+
+        modelos += [
+            ChatOpenAI(model=m, base_url="https://api.mistral.ai/v1",
+                       api_key=os.environ["MISTRAL_API_KEY"], max_retries=6, **params)
+            for m in ("ministral-14b-latest", "ministral-8b-latest", "ministral-3b-latest")
+        ]
+    return modelos
 
 
-def crear_agente(llm, tracer: trace.Tracer, variante: str):
+def crear_llm(simulado: bool, escenario: str, semilla: int) -> list[BaseChatModel]:
+    """Devuelve [principal, *respaldos]; el simulado no tiene respaldos."""
+    if simulado:
+        return [LLMSimuladoSoporte(escenario=escenario, semilla=semilla)]
+    return modelos_gratuitos(os.getenv("GROQ_MODEL_FAST", "openai/gpt-oss-20b"), temperature=0.2)
+
+
+def crear_agente(modelos: list[BaseChatModel], tracer: trace.Tracer, variante: str):
+    llm, *respaldos = modelos
     middleware: list[AgentMiddleware] = []
+    if respaldos:
+        # El respaldo va primero (más externo): el middleware de trazas, más interno,
+        # registra cada intento con su modelo, también el 429 que provocó el cambio.
+        middleware.append(ModelFallbackMiddleware(*respaldos))
     if variante == "mejorada":
         middleware += [
             # Reintenta errores transitorios de herramientas (cada intento es un span).

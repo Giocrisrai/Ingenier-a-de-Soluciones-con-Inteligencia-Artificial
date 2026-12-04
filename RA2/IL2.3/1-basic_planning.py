@@ -10,7 +10,9 @@ El camino actual del mismo ejercicio está en 3-langgraph-planning.py
 # Requiere: pip install langchain langchain-classic langchain-groq groq python-dotenv
 # (langchain-classic es obligatorio: create_react_agent / AgentExecutor / hub viven ahi en LangChain 1.x)
 from langchain_core.prompts import PromptTemplate
+from groq import RateLimitError as CuotaGroq
 from langchain_groq import ChatGroq
+from openai import RateLimitError as CuotaOpenAI
 from langchain_classic.agents import create_react_agent, AgentExecutor, Tool
 
 import os
@@ -30,11 +32,43 @@ if not os.getenv("GROQ_API_KEY"):
     exit(1)
 
 # Configurar el LLM (ChatGroq lee GROQ_API_KEY del entorno automáticamente)
-llm = ChatGroq(
-    model=os.getenv("GROQ_MODEL", "openai/gpt-oss-120b"),
-    temperature=0,
-    reasoning_effort="low",
-)
+MODELO = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
+
+# --- Modelos gratuitos con respaldo -------------------------------------------
+# La capa gratuita de Groq tiene cuota POR MODELO (200K tokens/día). Si un modelo
+# responde 429 (cuota agotada), LangChain pasa al siguiente de la lista.
+# Mistral es opcional: solo entra si definiste MISTRAL_API_KEY (2 peticiones/min).
+
+CUOTA_AGOTADA = (CuotaGroq, CuotaOpenAI)
+
+
+def modelos_gratuitos(primero=MODELO, reasoning_effort="low", **params):
+    """Modelos gratuitos en orden de preferencia: [principal, respaldo1, ...].
+
+    `params` (temperature, max_tokens…) van a todos; `reasoning_effort` solo a Groq,
+    porque Mistral no lo acepta. `max_retries=1` en Groq es a propósito: un 429 de
+    cuota diaria no se arregla reintentando, hay que cambiar de modelo.
+    """
+    groq = dict.fromkeys([primero, "openai/gpt-oss-120b", "openai/gpt-oss-20b"])
+    modelos = [ChatGroq(model=m, reasoning_effort=reasoning_effort, max_retries=1, **params) for m in groq]
+    if os.getenv("MISTRAL_API_KEY"):
+        from langchain_openai import ChatOpenAI  # Mistral habla el mismo protocolo que OpenAI
+
+        modelos += [
+            ChatOpenAI(model=m, base_url="https://api.mistral.ai/v1",
+                       api_key=os.environ["MISTRAL_API_KEY"], max_retries=6, **params)
+            for m in ("ministral-14b-latest", "ministral-8b-latest", "ministral-3b-latest")
+        ]
+    return modelos
+
+
+def llm_con_respaldo(primero=MODELO, **params):
+    """Un chat que, si el modelo principal responde 429, pasa al siguiente gratuito."""
+    principal, *respaldos = modelos_gratuitos(primero, **params)
+    return principal.with_fallbacks(respaldos, exceptions_to_handle=CUOTA_AGOTADA)
+
+
+llm = llm_con_respaldo(temperature=0)
 
 print("✅ LLM configurado correctamente")
 
