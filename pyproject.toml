@@ -66,6 +66,9 @@ dependencies = [
     "langchain-mcp-adapters>=0.3.2",
     # --- RAG híbrido (RA1 / IL1.3): BM25 léxico junto a la búsqueda vectorial ---
     "bm25s>=0.3.17",
+    # Plan B de GUIA_DEL_ESTUDIANTE §4.b: ChatOpenAI apuntando a Mistral (u otro proveedor
+    # con el protocolo tipo OpenAI) cuando se agota la cuota de Groq.
+    "langchain-openai>=1.0.0",
 ]
 
 [tool.uv]

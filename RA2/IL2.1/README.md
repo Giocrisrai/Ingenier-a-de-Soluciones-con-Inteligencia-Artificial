@@ -116,7 +116,12 @@ Repetimos exactamente la misma medición contra **Mistral**, que habla el mismo 
 | `openai/gpt-oss-20b` (Groq) | 10/10 | 2/4 |
 | `mistral-small-latest` | **10/10** | **4/4** |
 
-Mistral acierta donde los Llama fallan, incluidas las cadenas de varios pasos que en este
+Medición de agosto de 2026. En diciembre de 2026 la capa gratuita de Mistral ya no da
+acceso a `mistral-small-latest` (responde `429` con límite de 0 peticiones por minuto); el
+modelo gratuito con herramientas es `ministral-8b-latest`, con 2 peticiones por minuto.
+Si repites la medición, usa ese y espera entre llamadas.
+
+Mistral acertó donde los modelos de Groq fallaron, incluidas las cadenas de varios pasos que en este
 curso obligaron a añadir reintentos. **Eso no significa que Mistral sea "mejor"**: significa
 que el formato de llamada a herramientas se le da mejor. Otro modelo puede ganarle en
 razonamiento, en velocidad o en coste.

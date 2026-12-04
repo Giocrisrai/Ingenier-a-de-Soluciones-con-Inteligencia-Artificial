@@ -7,6 +7,7 @@
 groq>=1.0.0
 # Cliente genérico del protocolo tipo OpenAI (lo usa deploy/backend/agent.py).
 openai>=2.0.0
+langchain-openai>=1.0.0  # plan B (Mistral u otro proveedor tipo OpenAI)
 langchain-groq>=1.0.0
 langchain>=1.0.0
 langchain-core>=1.0.0

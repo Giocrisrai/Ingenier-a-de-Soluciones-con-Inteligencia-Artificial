@@ -102,16 +102,22 @@ la tuya con un compañero: os quedaréis los dos sin cuota.
 
 Groq es el proveedor del curso, pero **no estás atado a él**. Si agotas la cuota diaria y
 necesitas seguir trabajando hoy, puedes cambiar a [Mistral](https://console.mistral.ai/),
-que también es gratis y tampoco pide tarjeta.
+que también tiene capa gratuita.
 
-Estos números **los medimos nosotros** contra la API real (agosto 2026), no son de folleto:
+Estos números **los medimos nosotros** con claves gratuitas contra la API real
+(4 de diciembre de 2026, cabeceras `x-ratelimit-*`). Los proveedores los cambian sin
+aviso: si algo no calza, mira las cabeceras de tu propia respuesta.
 
-| | Groq `gpt-oss-120b` | Groq `gpt-oss-20b` | Mistral `mistral-small-latest` |
+| | Groq `gpt-oss-120b` | Groq `gpt-oss-20b` | Mistral `ministral-8b-latest` |
 |---|---|---|---|
-| Peticiones/min | 30 | 30 | **50** |
-| Tokens/min | 8.000 | 8.000 | **50.000** |
-| Tokens/día | 200.000 | 200.000 | **sin tope diario declarado** |
-| Embeddings | no ofrece | no ofrece | **sí** (`mistral-embed`) |
+| Peticiones | 1.000 por día | 1.000 por día | **2 por minuto** |
+| Tokens/min | 8.000 | 8.000 | 40.000 |
+| Llamadas a herramientas | sí | sí | sí |
+| Embeddings | no ofrece | no ofrece | sí (`mistral-embed`) |
+
+**Ojo:** con la capa gratuita, `mistral-small-latest` responde siempre `429` (límite de
+0 peticiones por minuto). Usa `ministral-8b-latest`. Con 2 peticiones por minuto, el plan B
+sirve para terminar un ejercicio corto, no para correr un notebook entero de agentes.
 
 ### Cómo cambiar
 
@@ -130,10 +136,11 @@ Estos números **los medimos nosotros** contra la API real (agosto 2026), no son
    # Usa esto:
    from langchain_openai import ChatOpenAI
    llm = ChatOpenAI(
-       model="mistral-small-latest",
+       model="ministral-8b-latest",
        base_url="https://api.mistral.ai/v1",
        api_key=os.environ["MISTRAL_API_KEY"],
        temperature=0,
+       max_retries=6,  # la capa gratuita permite 2 peticiones/min: reintenta ante 429
    )
    ```
 

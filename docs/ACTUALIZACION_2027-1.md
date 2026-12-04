@@ -43,7 +43,7 @@ Estados usados en el documento:
 | `openai/gpt-oss-120b` y `openai/gpt-oss-20b` (`GROQ_MODEL`, `GROQ_MODEL_FAST`, `GROQ_MODEL_TOOLS`) | **Vigentes**, en producción y sin fecha de retiro | [Groq Models](https://console.groq.com/docs/models) · [Deprecations](https://console.groq.com/docs/deprecations) |
 | `llama-3.3-70b-versatile` y `llama-3.1-8b-instant` | **Retirados** el 16 de agosto de 2026. El repositorio ya migró y no quedan referencias en el código. Ojo: la página de modelos todavía los lista como "Enterprise", lo que contradice la de deprecaciones. | Ídem |
 | `meta-llama/llama-guard-4-12b` | **Retirado** el 5 de marzo de 2026. El curso no lo usa. El reemplazo de Groq es `openai/gpt-oss-safeguard-20b`, que está en preview. | [Deprecations](https://console.groq.com/docs/deprecations) |
-| `mistral-small-latest` (plan B en `GUIA_DEL_ESTUDIANTE.md:133`) | Es un alias móvil. No se verificó contra la API de Mistral en esta revisión. | — |
+| `mistral-small-latest` (plan B en `GUIA_DEL_ESTUDIANTE.md:133`) | **Sin acceso en la capa gratuita** (verificado el 4-dic-2026: límite de 0 peticiones/min, siempre `429`). | `ministral-8b-latest` (2 peticiones/min, con herramientas). **Aplicado** en la guía, `deploy/.env.example` y el README de IL2.1; se agregó `langchain-openai`, que el plan B usaba y no estaba en el lock. |
 | `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` (embeddings locales) | Vigente en Hugging Face. No se re-descargó en esta revisión. | — |
 
 ### 1.3 Infraestructura
