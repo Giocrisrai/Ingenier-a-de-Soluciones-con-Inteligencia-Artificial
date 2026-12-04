@@ -54,6 +54,12 @@ def main() -> None:
         ("wikipedia", None),
         ("lxml", None),
         ("IPython", None),
+        ("opentelemetry.sdk.trace", "opentelemetry-sdk (trazas GenAI en RA3)"),
+        ("opentelemetry.exporter.otlp.proto.http.trace_exporter", "OTLP/HTTP (Phoenix, Langfuse, Jaeger)"),
+        ("opentelemetry.semconv._incubating.attributes.gen_ai_attributes", "convenciones semánticas GenAI"),
+        ("mcp", "mcp (SDK oficial de Model Context Protocol)"),
+        ("langchain_mcp_adapters", "langchain_mcp_adapters (herramientas MCP en LangChain)"),
+        ("bm25s", "bm25s (BM25 del RAG híbrido)"),
     ]
     heavy: Iterable[tuple[str, str | None]] = [
         ("streamlit", None),

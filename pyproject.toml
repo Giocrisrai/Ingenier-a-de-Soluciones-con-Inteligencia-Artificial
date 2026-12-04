@@ -54,6 +54,18 @@ dependencies = [
     "fastapi>=0.136.3",
     "uvicorn[standard]>=0.42.0",
     "slowapi>=0.1.9",
+    # --- Observabilidad estándar (RA3 / IL3.1-3.2) ---
+    # Trazas con las convenciones semánticas GenAI de OpenTelemetry. Se exportan a
+    # consola/JSONL (CI) o por OTLP a Phoenix, Langfuse o Jaeger (opcional, local).
+    "opentelemetry-sdk>=1.45.3",
+    "opentelemetry-exporter-otlp-proto-http>=1.45.3",
+    "opentelemetry-semantic-conventions>=0.66b3",
+    # --- MCP real (RA2 / IL2.2) ---
+    # El SDK oficial queda en 1.x mientras CrewAI exija mcp<2 (ver docs/ACTUALIZACION_2027-1.md).
+    "mcp>=1.30.0",
+    "langchain-mcp-adapters>=0.3.2",
+    # --- RAG híbrido (RA1 / IL1.3): BM25 léxico junto a la búsqueda vectorial ---
+    "bm25s>=0.3.17",
 ]
 
 [tool.uv]
