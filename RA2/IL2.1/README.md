@@ -88,8 +88,8 @@ de lo que parece:
 depende del prompt del sistema y de cómo se le presenten las herramientas al modelo.
 
 Y hay un tercer caso: cuando el agente encadena **varias** llamadas a herramientas dentro de una
-misma conversación, **los dos Llama fallan**. Medido con una cadena de 2 pasos, 4 intentos:
-`llama-3.1-8b` 2/4 · `openai/gpt-oss-20b` **4/4**. Por eso existe `GROQ_MODEL_TOOLS`
+misma conversación, algunos modelos fallan. Medición de agosto de 2026 con los Llama ya retirados
+(cadena de 2 pasos, 4 intentos): `llama-3.1-8b` 2/4 · `openai/gpt-oss-20b` **4/4**. Por eso existe `GROQ_MODEL_TOOLS`
 (`openai/gpt-oss-20b`, un modelo open-weight servido por Groq, no la API de OpenAI).
 
 Por eso en este curso:

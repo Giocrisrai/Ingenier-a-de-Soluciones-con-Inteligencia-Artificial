@@ -148,8 +148,8 @@ sirve para terminar un ejercicio corto, no para correr un notebook entero de age
    Necesitarás `uv add langchain-openai` si no lo tienes.
 
 > **Ojo:** cambiar de proveedor cambia el modelo, y **cada modelo se comporta distinto**.
-> En nuestras pruebas Mistral acertó 10/10 las llamadas a herramientas, mejor que los Llama
-> de Groq. Pero las respuestas no serán idénticas: si estás comparando resultados con un
+> En nuestras pruebas Mistral acertó 10/10 las llamadas a herramientas (ver la tabla de
+> `RA2/IL2.1/README.md`, que compara con los modelos de Groq). Pero las respuestas no serán idénticas: si estás comparando resultados con un
 > compañero, aseguraos de usar el mismo proveedor.
 
 ---

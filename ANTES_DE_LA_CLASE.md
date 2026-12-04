@@ -53,8 +53,8 @@ Esto aplica sobre todo antes de **RA1/IL1.3** (RAG), que es donde entran los emb
   `3-langchain-agent.ipynb` es contraste clásico (`AgentExecutor`): no lo saltes, es para
   criterio. Cierra la sesión con `5-criterio-frameworks.md`.
 - Los notebooks con herramientas usan **modelos distintos a propósito**, y está medido:
-  por SDK crudo el 8B es más fiable que el 70B, por LangChain es al revés, y en cadenas
-  multi-paso ninguno de los dos, por eso se usa `openai/gpt-oss-20b`. Si un alumno pregunta
+  por SDK crudo `gpt-oss-20b` es más fiable que `gpt-oss-120b`, por LangChain es al revés,
+  y las cadenas multi-paso usan `GROQ_MODEL_TOOLS` (`openai/gpt-oss-20b`). Si un alumno pregunta
   por qué no es todo el mismo modelo, la respuesta está en el README de IL2.1.
 - El error `400 tool_use_failed` puede salir en vivo. **No es un fallo del código**: es el
   modelo generando mal la llamada. Los agentes del curso lo reintentan.

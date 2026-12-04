@@ -20,7 +20,7 @@
 - **Funcionamiento:** Predicción de tokens basada en contexto
 - **Capacidades:** Generación, comprensión y análisis de texto
 - **Proveedores principales:** Groq, OpenAI, Anthropic, Google
-- **Proveedor del curso:** Groq (https://console.groq.com/) con modelos Llama
+- **Proveedor del curso:** Groq (https://console.groq.com/) con modelos abiertos `openai/gpt-oss-120b` y `openai/gpt-oss-20b`
 
 **Conceptos clave:**
 - Tokens, embeddings, atención
