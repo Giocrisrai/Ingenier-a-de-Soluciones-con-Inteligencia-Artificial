@@ -12,7 +12,7 @@ No reemplaza los algoritmos de Python puro: los sitúa.
 | **Herramientas** | Function calling + **MCP** | IL2.2 |
 | **Memoria** | Checkpointer + `thread_id` | RA1 IL1.1 y IL2.2 |
 | **Observabilidad** | LangSmith (trazas, eval) | RA3 |
-| **Swarm de OpenAI** | Librería **archivada**. El patrón (handoff) vive en LangGraph | `Swarm_101.ipynb` = historia |
+| **Swarm de OpenAI** | Librería **archivada**. El patrón (handoff) vive en LangGraph | Retirado del curso en 2027-1 |
 
 No hace falta saber AutoGen, Semantic Kernel o “diez frameworks”. Hace falta **elegir uno y justificar el costo**.
 

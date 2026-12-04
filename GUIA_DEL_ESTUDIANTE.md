@@ -267,9 +267,6 @@ import sys
 !uv pip install -q --python {sys.executable} nombre-del-paquete
 ```
 
-Solo hay un notebook del curso que instala algo en local (`RA2/IL2.3/Swarm_101.ipynb`,
-porque su librería no está en PyPI) y ya lo hace de la forma correcta.
-
 ---
 
 ### `ModuleNotFoundError: No module named 'groq'` (o `langchain_groq`, `crewai`…)

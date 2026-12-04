@@ -61,15 +61,12 @@ Esto aplica sobre todo antes de **RA1/IL1.3** (RAG), que es donde entran los emb
 - En Colab, instalar CrewAI tarda varios minutos. No lo dejes para el momento.
 
 ### RA2/IL2.3 — Planificación
-- ⚠️ **`Swarm_101.ipynb` es el archivo más frágil del curso.** Está ejecutado y funciona,
-  pero depende de una librería que OpenAI archivó y que se instala desde git, así que puede
-  romperse sin aviso. Adaptarla a Groq costó tres parches y un cambio de modelo, todo
-  explicado dentro: ese recorrido es su mejor material de clase. Si lo llevas en vivo,
-  ejecútalo antes; si falla, no bloquea el resto de IL2.3.
+- `Swarm_101.ipynb` se retiró en 2027-1: OpenAI archivó la librería. El patrón *handoff*
+  se enseña en `4-langgraph-multiagente.ipynb` (`Command(goto=...)`).
 - Empieza por `3-langgraph-planning.py`, `3-langgraph-orquestacion.py` y
   `4-langgraph-multiagente.ipynb` (supervisor, handoff, `Send`). Cierra con
   `4-tendencias-multiagente.md`. Los `1-basic_planning.py` son el contraste clásico.
--   De los 24 archivos del módulo, **13 no necesitan API key**: son simulaciones puras.
+-   De los 23 archivos del módulo, **13 no necesitan API key**: son simulaciones puras.
   La tabla está en el README del módulo.
 
 ### RA2/IL2.4 — Documentación y arquitectura

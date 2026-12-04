@@ -18,7 +18,7 @@ Ver **[0-guia-pedagogica.md](0-guia-pedagogica.md)** para la secuencia por seman
 
 ## ¿Cuáles necesitan API key y cuáles no?
 
-Es la primera pregunta que sale en clase. **Solo 11 de los 24 archivos llaman a un LLM.** El
+Es la primera pregunta que sale en clase. **Solo 10 de los 23 archivos llaman a un LLM.** El
 resto son simulaciones en Python puro: se ejecutan tal cual, sin cuenta de Groq, sin internet y
 sin gastar cuota.
 
@@ -34,7 +34,6 @@ sin gastar cuota.
 | `2-crewai_orchestration.py` | **Sí** | CrewAI (prefijo `groq/`) |
 | `5-agent-orchestration.py` | **Sí** | Python + `ChatGroq` (orquestación a mano) |
 | `7-task-decomposition.py` | **Sí** | LangChain (`ChatGroq`) |
-| `Swarm_101.ipynb` | **Sí** | `swarm` (archivada) + Groq |
 | `1-planning-strategies.py` | No | Python puro |
 | `2-multiagent_orchestration.py` | No | Python puro |
 | `3-reactive-planning.py` | No | Python puro |
@@ -85,11 +84,6 @@ sin gastar cuota.
 
 ### Otros
 
-- [Swarm_101.ipynb](Swarm_101.ipynb) — Introducción a enfoques tipo swarm.
-  **⚠️ Material histórico.** El patrón vigente (ceder el control) está en
-  `4-langgraph-multiagente.ipynb` como **handoff** (`Command`). Esta notebook usa la librería
-  [`swarm`](https://github.com/openai/swarm), **archivada por OpenAI**: no está en PyPI y
-  puede dejar de funcionar sin que cambie nada del curso. Si falla, **no bloquea IL2.3**.
 - [_demo_utils.py](_demo_utils.py) — Utilidades para pausas en demos interactivas
 
 ### Lecturas
