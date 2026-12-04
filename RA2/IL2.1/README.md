@@ -87,6 +87,8 @@ de lo que parece:
 **El "mejor modelo para herramientas" se invierte según la vía.** No hay un ganador absoluto:
 depende del prompt del sistema y de cómo se le presenten las herramientas al modelo.
 
+> **Reproducir la medición:** `uv run python scripts/medir_tool_calling.py --proveedor groq` (o `--proveedor mistral --modelos ministral-8b-latest`) corre las tres pruebas (SDK crudo, agente de LangChain y cadena multi-paso) con estas mismas herramientas y entrega la tabla en Markdown; `--simular` prueba el script sin red ni cuota.
+
 Y hay un tercer caso: cuando el agente encadena **varias** llamadas a herramientas dentro de una
 misma conversación, algunos modelos fallan. Medición de agosto de 2026 con los Llama ya retirados
 (cadena de 2 pasos, 4 intentos): `llama-3.1-8b` 2/4 · `openai/gpt-oss-20b` **4/4**. Por eso existe `GROQ_MODEL_TOOLS`
