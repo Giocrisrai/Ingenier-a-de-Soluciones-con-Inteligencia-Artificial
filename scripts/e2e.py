@@ -27,10 +27,10 @@ from pathlib import Path
 
 import nbformat
 from nbclient import NotebookClient
-from nbclient.exceptions import CellExecutionError
+from nbclient.exceptions import CellExecutionError, CellTimeoutError
 
 RAIZ = Path(__file__).resolve().parent.parent
-TIMEOUT_CELDA = 600
+TIMEOUT_CELDA = int(os.getenv("E2E_TIMEOUT_CELDA", "600"))
 TIMEOUT_SCRIPT = 600
 
 # Módulos de apoyo o piezas que no se ejecutan sueltas (deploy/ tiene su propia CI).
@@ -82,6 +82,10 @@ def ejecutar_notebook(ruta: Path) -> str | None:
         cliente.execute()
     except CellExecutionError as e:
         return str(e).strip().splitlines()[-1][:300]
+    except CellTimeoutError:
+        # Sin esto, una celda lenta (p. ej. el respaldo de Mistral a 2 peticiones/min)
+        # abortaba toda la pasada en vez de marcar solo este notebook.
+        return f"una celda superó {TIMEOUT_CELDA} s (E2E_TIMEOUT_CELDA para ampliarlo)"
     finally:
         destino = Path(tempfile.gettempdir()) / "e2e" / rel(ruta)
         destino.parent.mkdir(parents=True, exist_ok=True)
