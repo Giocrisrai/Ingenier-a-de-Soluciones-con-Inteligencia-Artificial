@@ -98,6 +98,18 @@ keep that dual pattern when editing them. Free-tier limits (Aug 2026): both gpt-
 for high-volume loops; it is ~2× faster. Add `reasoning_effort="low"` on `ChatGroq` so gpt-oss
 puts the answer in `content` instead of only in the reasoning field.
 
+### Free-model fallback (Dec 2026)
+Groq's free quota is **per model**, so every file that calls an LLM rotates explicitly between free
+models on a `429`: the file's Groq model → the other gpt-oss → `ministral-14b/8b/3b-latest` on Mistral
+(OpenAI-compatible, `https://api.mistral.ai/v1`, only if `MISTRAL_API_KEY` is set; 2 req/min).
+Each notebook defines it once in its config cell (no local imports, Colab must work):
+`modelos_gratuitos()` + `llm_con_respaldo()` (`with_fallbacks`, only `groq.RateLimitError`/`openai.RateLimitError`);
+`create_agent(model=principal, middleware=[ModelFallbackMiddleware(*respaldos)])` (its args are the
+fallbacks only); raw SDK `completar(**kwargs)`; CrewAI `fallbacks=respaldos_gratuitos(...)` (LiteLLM).
+`reasoning_effort` and other Groq-only params never go to Mistral. Files that **measure** a specific model
+do not rotate (`scripts/medir_tool_calling.py`, `scripts/verify_groq.py`, `RA3/IL3.1/4-metricas-precision-consistencia.ipynb`).
+`tests/test_respaldo_modelos.py` enforces it.
+
 ### Notebooks that run without keys (2027-1)
 New notebooks define `MODO_SIMULADO = os.getenv("MODO_SIMULADO") == "1" or not os.getenv("GROQ_API_KEY")`.
 Without a key they swap `ChatGroq` for a simulated chat model (a `GenericFakeChatModel` subclass whose

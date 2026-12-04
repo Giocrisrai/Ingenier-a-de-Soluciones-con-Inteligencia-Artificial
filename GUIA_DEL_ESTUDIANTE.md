@@ -98,59 +98,58 @@ la tuya con un compañero: os quedaréis los dos sin cuota.
 
 ---
 
-## 4.b Si te quedas sin cuota: el plan B (Mistral)
+## 4.b Cuota gratuita y modelos de respaldo
 
-Groq es el proveedor del curso, pero **no estás atado a él**. Si agotas la cuota diaria y
-necesitas seguir trabajando hoy, puedes cambiar a [Mistral](https://console.mistral.ai/),
-que también tiene capa gratuita.
+La cuota de Groq es **por modelo**: cada gpt-oss tiene sus propios 200K tokens/día. Una pasada
+completa del curso los agota. Por eso **cada notebook y script trae una rotación explícita**
+entre modelos gratuitos: si el modelo responde `429` (cuota agotada), la llamada se repite
+con el siguiente de la lista. La verás en la celda de configuración:
 
-Estos números **los medimos nosotros** con claves gratuitas contra la API real
-(4 de diciembre de 2026, cabeceras `x-ratelimit-*`). Los proveedores los cambian sin
-aviso: si algo no calza, mira las cabeceras de tu propia respuesta.
+- con LangChain, `modelos_gratuitos()` + `llm_con_respaldo()` (usa `with_fallbacks`);
+- en los agentes de `create_agent`, `ModelFallbackMiddleware(*respaldos)`;
+- con el SDK crudo de Groq, `completar(...)`, que recibe lo mismo que `cliente.chat.completions.create(...)`;
+- en CrewAI, `fallbacks=respaldos_gratuitos(...)` (lo resuelve LiteLLM).
 
-| | Groq `gpt-oss-120b` | Groq `gpt-oss-20b` | Mistral `ministral-8b-latest` |
-|---|---|---|---|
-| Peticiones | 1.000 por día | 1.000 por día | **2 por minuto** |
-| Tokens/min | 8.000 | 8.000 | 40.000 |
-| Llamadas a herramientas | sí | sí | sí |
-| Embeddings | no ofrece | no ofrece | sí (`mistral-embed`) |
+El orden es: tu `GROQ_MODEL` (o el modelo que use ese notebook) → el otro gpt-oss de Groq →
+los `ministral` de Mistral, **solo si definiste `MISTRAL_API_KEY`**.
 
-**Ojo:** con la capa gratuita, `mistral-small-latest` responde siempre `429` (límite de
-0 peticiones por minuto). Usa `ministral-8b-latest`. Con 2 peticiones por minuto, el plan B
-sirve para terminar un ejercicio corto, no para correr un notebook entero de agentes.
+Modelos gratuitos con llamadas a herramientas, **medidos por nosotros el 4 de diciembre de 2026**
+con claves gratuitas (cabeceras `x-ratelimit-*`). Los proveedores los cambian sin aviso: si
+algo no calza, mira las cabeceras de tu propia respuesta.
 
-### Cómo cambiar
+| Proveedor | Modelo | Peticiones | Tokens/min | Tokens/día |
+|---|---|---|---|---|
+| Groq | `openai/gpt-oss-120b` | 30/min | 8.000 | **200.000** |
+| Groq | `openai/gpt-oss-20b` | 30/min | 8.000 | **200.000** |
+| Mistral | `ministral-14b-latest` | **2/min** | 40.000 | — |
+| Mistral | `ministral-8b-latest` | **2/min** | 40.000 | — |
+| Mistral | `ministral-3b-latest` | **2/min** | 40.000 | — |
 
-1. Saca tu key en [console.mistral.ai](https://console.mistral.ai/api-keys) y añádela al `.env`:
+No sirven en la capa gratuita: `qwen/qwen3.8-27b` (solo 1.000 tokens de salida por minuto),
+`allam-2-7b` (no llama herramientas), y `mistral-small`/`mistral-medium`/`magistral`
+(límite 0: responden siempre `429`).
+
+### Cómo agregar el respaldo de Mistral (opcional, recomendado)
+
+1. Crea una cuenta gratuita (sin tarjeta) en [console.mistral.ai](https://console.mistral.ai/)
+   y genera una key en [API Keys](https://console.mistral.ai/api-keys).
+2. Añádela a tu `.env` (en Colab, como Secret `MISTRAL_API_KEY` con acceso para el notebook):
 
    ```env
    MISTRAL_API_KEY="tu_key_aqui"
    ```
 
-2. En el notebook donde estés, sustituye la línea que crea el modelo:
+3. No cambies nada más: la celda de configuración la detecta sola.
 
-   ```python
-   # En vez de esto:
-   llm = ChatGroq(model=MODELO, temperature=0)
+Con 2 peticiones por minuto, Mistral **es lento**: sirve para terminar el ejercicio del día,
+no para correr un notebook entero de agentes en un minuto.
 
-   # Usa esto:
-   from langchain_openai import ChatOpenAI
-   llm = ChatOpenAI(
-       model="ministral-8b-latest",
-       base_url="https://api.mistral.ai/v1",
-       api_key=os.environ["MISTRAL_API_KEY"],
-       temperature=0,
-       max_retries=6,  # la capa gratuita permite 2 peticiones/min: reintenta ante 429
-   )
-   ```
-
-   El resto del notebook **no cambia**: es el mismo protocolo, como viste en IL1.1.
-   Necesitarás `uv add langchain-openai` si no lo tienes.
-
-> **Ojo:** cambiar de proveedor cambia el modelo, y **cada modelo se comporta distinto**.
-> En nuestras pruebas Mistral acertó 10/10 las llamadas a herramientas (ver la tabla de
-> `RA2/IL2.1/README.md`, que compara con los modelos de Groq). Pero las respuestas no serán idénticas: si estás comparando resultados con un
-> compañero, aseguraos de usar el mismo proveedor.
+> **Ojo:** el respaldo **cambia el modelo**, y cada modelo responde distinto (un ministral-3b
+> no razona como gpt-oss-120b). Si una respuesta te sorprende, mira qué modelo respondió:
+> `respuesta.model` con el SDK, `response_metadata["model_name"]` en LangChain, o la línea
+> `[respaldo] ... sin cuota` que imprime `completar()`. Si comparas resultados con un
+> compañero, comprobad que respondió el mismo modelo. Por qué es una decisión de arquitectura
+> (y no solo un truco de cuota): `RA3/IL3.4/2-scalability-practice.ipynb`.
 
 ---
 
@@ -204,8 +203,9 @@ Comprueba con: `uv run python scripts/verify_groq.py`
 Agotaste un límite. **Lee el mensaje del error**, porque te dice cuál y cuánto esperar:
 
 - Si dice **`tokens per minute (TPM)`** → espera un minuto y vuelve a ejecutar. No es grave.
-- Si dice **`tokens per day (TPD)`** → agotaste la cuota diaria de ese modelo. Cambia a
-  `GROQ_MODEL="openai/gpt-oss-20b"` en tu `.env` (tiene 5 veces más) o continúa mañana.
+- Si dice **`tokens per day (TPD)`** → agotaste la cuota diaria de ese modelo. Los notebooks
+  ya pasan solos al siguiente modelo gratuito (apartado 4.b); si ves el error es porque se
+  agotaron **todos**: agrega `MISTRAL_API_KEY` a tu `.env` o continúa mañana.
 
 No es un fallo de tu código.
 
