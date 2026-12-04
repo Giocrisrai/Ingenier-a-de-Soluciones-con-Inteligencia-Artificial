@@ -295,7 +295,15 @@ def demo_with_agent():
 
     prompt = PromptTemplate.from_template(PLANTILLA_REACT)
     agent = create_react_agent(llm, tools=[planning_tool], prompt=prompt)
-    agent_executor = AgentExecutor(agent=agent, tools=[planning_tool], verbose=True)
+    agent_executor = AgentExecutor(
+        agent=agent,
+        tools=[planning_tool],
+        verbose=True,
+        # El ReAct por texto falla si el modelo se sale del formato "Action:/Final Answer:".
+        # Con esto el error vuelve al modelo como observación y puede corregirse.
+        handle_parsing_errors=True,
+        max_iterations=6,
+    )
 
     # Ejecutar agente
     print("\n🤖 Agente trabajando en planificación...\n")

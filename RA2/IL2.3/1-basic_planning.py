@@ -74,7 +74,11 @@ Thought:{agent_scratchpad}"""
 
 prompt = PromptTemplate.from_template(PLANTILLA_REACT)
 agent = create_react_agent(llm, tools=[herramienta_cafe], prompt=prompt)
-agente = AgentExecutor(agent=agent, tools=[herramienta_cafe], verbose=True)
+agente = AgentExecutor(
+    agent=agent, tools=[herramienta_cafe], verbose=True,
+    handle_parsing_errors=True,  # si el modelo rompe el formato ReAct, se le devuelve el error
+    max_iterations=6,
+)
 
 if __name__ == "__main__":
     print("Planificación con LangChain:")
