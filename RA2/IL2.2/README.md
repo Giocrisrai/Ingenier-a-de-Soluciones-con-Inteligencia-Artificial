@@ -9,6 +9,8 @@ Este módulo se centra en dotar a los agentes de IA de **memoria**, una capacida
 - Modelos que usa cada notebook (están en `.env.example`, no hay que inventarlos):
   - `1-memory-agent` y `2-memory-agent-advanced` → **`GROQ_MODEL`** (`openai/gpt-oss-120b`).
   - `3-herramientas-externas` → **`GROQ_MODEL_TOOLS`** (`openai/gpt-oss-20b`) para cadenas multi-paso.
+  - `4-memoria-largo-plazo` y `5-mcp-real` → **`GROQ_MODEL`**. Estos dos corren también **sin clave**
+    (modo simulado: LLM con guion y, en el 4, embeddings léxicos en vez de Hugging Face).
 - Dependencias: ya vienen en el entorno del repo (`uv sync`). En Colab, la primera celda de
   cada notebook las instala con `pip`.
 - **Cuota**: la capa gratuita de Groq limita a 30 peticiones/min y 200K tokens/día en gpt-oss.
@@ -45,12 +47,33 @@ Este módulo se centra en dotar a los agentes de IA de **memoria**, una capacida
   La idea de fondo: **la salida del LLM es entrada no confiable**. Un agente que no contempla
   estos tres casos parece perfecto en clase y se rompe en cuanto lo usa gente de verdad.
 
+### 4. Memoria de Largo Plazo con Recuperación Semántica
+- **`4-memoria-largo-plazo.ipynb`**: memoria de corto plazo (checkpointer, por `thread_id`) frente a
+  memoria de largo plazo (`InMemoryStore` con índice de embeddings, por *namespace*). Uso directo del
+  store (`put`, `search` con `score`, `get`, `delete`), un agente con herramientas `guardar_recuerdo` y
+  `buscar_recuerdos` que acceden al store vía `ToolRuntime` y recuerda en un hilo nuevo lo aprendido en
+  otro. Cierra con qué guardar y qué no (datos personales, minimización), borrado por derecho de
+  supresión, caducidad y el paso a `PostgresStore` en producción.
+
+### 5. MCP Real: Servidor, Cliente y Agente
+- **`mcp_servidor_inventario.py`**: servidor MCP con el SDK oficial (`FastMCP`, transporte stdio) del
+  inventario de una empresa ficticia: `consultar_stock` (lectura), `registrar_pedido` (escritura con
+  validación) y el recurso `inventario://catalogo`. Se prueba en `tests/ra2/test_mcp_servidor.py`.
+- **`5-mcp-real.ipynb`**: qué es MCP (primitivas y transportes stdio / Streamable HTTP) y en qué se
+  diferencia de la simulación del notebook 3; el cliente oficial sin LLM (`ClientSession`:
+  `initialize`, `list_tools`, `call_tool`, `read_resource`); un agente con `MultiServerMCPClient`
+  (sesión por llamada frente a sesión persistente); seguridad (confirmación humana con
+  `HumanInTheLoopMiddleware`, servidores de terceros, mínimo privilegio) y MCP frente a A2A.
+  En Colab hay que subir `mcp_servidor_inventario.py` cuando el notebook lo pida.
+
 ## Conceptos Clave
 
 - **Memoria Conversacional**: La capacidad de un agente para retener y utilizar información de interacciones pasadas.
 - **Gestión de Estado (Stateful vs. Stateless)**: La diferencia entre un agente que recuerda el contexto (stateful) y uno que no lo hace (stateless).
 - **Estrategias de Memoria**: Diferentes enfoques para gestionar el historial de una conversación, cada uno con sus propias ventajas y casos de uso (Buffer, Window, Summary).
 - **Integración de Herramientas (Tool Integration)**: La capacidad de los agentes para utilizar herramientas externas (APIs, bases de datos, etc.) para realizar acciones y obtener información del mundo real.
+- **Memoria de Largo Plazo**: hechos sobre el usuario que sobreviven entre conversaciones y se recuperan por similitud semántica (store + namespaces).
+- **Model Context Protocol (MCP)**: protocolo estándar cliente/servidor para exponer herramientas, recursos y prompts a cualquier agente.
 
 ## Próximos Pasos
 
