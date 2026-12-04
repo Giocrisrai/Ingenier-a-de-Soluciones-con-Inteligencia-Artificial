@@ -36,10 +36,10 @@ CARPETAS_TRAZAS = [AQUI / "datos", AQUI / "salidas"]
 CSV_EVALUACION = AQUI / "salidas" / "metricas_evaluacion.csv"
 
 # Precios REFERENCIALES por 1M de tokens (USD) en Groq. Mismos valores que
-# 2-observability-practice.ipynb. Fuente vigente: https://groq.com/pricing/
+# 2-observability-practice.ipynb. Fuente vigente: https://console.groq.com/docs/models (verificado 4-dic-2026)
 PRECIOS = {
-    "gpt-oss-20b": {"entrada": 0.05, "salida": 0.08},
-    "gpt-oss-120b": {"entrada": 0.59, "salida": 0.79},
+    "gpt-oss-20b": {"entrada": 0.17, "salida": 0.36},
+    "gpt-oss-120b": {"entrada": 0.33, "salida": 0.71},
 }
 
 # Umbrales de alerta (ajústalos a tu caso; deben salir de un acuerdo de servicio).

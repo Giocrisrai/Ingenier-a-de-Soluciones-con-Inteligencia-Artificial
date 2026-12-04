@@ -85,7 +85,7 @@ def test_kpis_y_anomalias_con_datos_controlados():
     k = tablero.kpis(trazas)
     assert k["peticiones"] == 2
     assert k["tasa_error_pct"] == 50.0
-    assert k["costo_total_usd"] == pytest.approx(0.05)  # 1M tokens de entrada a US$0,05
+    assert k["costo_total_usd"] == pytest.approx(0.17)  # 1M tokens de entrada a US$0,17 (gpt-oss-20b)
     motivos = " ".join(tablero.detectar_anomalias(trazas)["motivo"])
     assert "bucle" in motivos and "lenta" in motivos and "error" in motivos
     assert "execute_tool consultar_politica" in tablero.arbol_traza(spans, "t2")
