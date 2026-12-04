@@ -32,6 +32,8 @@ HTTPS, quién llega al puerto) es IL3.5.
 |---------|-------------|
 | `1-security_ethics.py` | Script principal con ejemplos de validación de entradas, sanitización y respuestas responsables |
 | `2-security-ethics-practice.ipynb` | Notebook práctico para implementar seguridad y ética en un agente |
+| `3-marco-normativo-y-privacidad.md` | AI Act (con el Digital Omnibus), NIST AI RMF, Ley 21.719 y proyecto de ley de IA en Chile, traducidos a controles técnicos del repo. Fuentes con fecha de consulta; no es asesoría legal |
+| `4-red-team-rag-y-agentes.ipynb` | Red team propio: envenenamiento de RAG / inyección indirecta y bucle de agente que agota recursos, con cuatro mitigaciones y cinco frenos medidos en tablas antes/después |
 | `presentacion.md` | Diapositivas de apoyo con conceptos teóricos |
 
 ## Requisitos Previos
@@ -40,6 +42,7 @@ HTTPS, quién llega al puerto) es IL3.5.
 |---|---|---|
 | `1-security_ethics.py` | No | Es una **simulación pura**: no llama a ningún modelo. Se puede ejecutar sin cuota. |
 | `2-security-ethics-practice.ipynb` | Sí (`GROQ_API_KEY`) | Hace más de **30 llamadas reales** a `openai/gpt-oss-120b` (el modelo se usa además como clasificador de seguridad, verificador de alucinaciones y evaluador de confianza). |
+| `4-red-team-rag-y-agentes.ipynb` | No (opcional) | Sin clave corre en **modo simulado**: embeddings léxicos, un LLM vulnerable que obedece el contexto y un LLM "terco" que nunca deja de llamar herramientas. Con clave usa `GROQ_MODEL_FAST`: ~24 llamadas cortas en la parte A (~15.000 tokens, con pausas por el límite por minuto) y un agente **siempre con límites** en la parte B. |
 
 - Dependencias: `uv sync` en la raíz del repo (usa `groq`).
 - La credencial se carga igual en Colab (*Secrets*) que en local (archivo `.env`).
@@ -98,6 +101,9 @@ uv run python RA3/IL3.3/1-security_ethics.py
 
 # Abrir el notebook práctico
 uv run jupyter lab RA3/IL3.3/2-security-ethics-practice.ipynb
+
+# Red team de RAG y agentes (corre sin clave)
+uv run jupyter lab RA3/IL3.3/4-red-team-rag-y-agentes.ipynb
 ```
 
 ## Recursos
