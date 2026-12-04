@@ -1,0 +1,20 @@
+# Arize Phoenix local para ver las trazas OpenTelemetry de 5-opentelemetry-genai.py (opcional).
+#
+#   docker compose -f RA3/IL3.1/docker-compose.phoenix.yml up -d
+#   OTEL_EXPORTER_OTLP_ENDPOINT=http://localhost:6006 uv run python RA3/IL3.1/5-opentelemetry-genai.py
+#   UI: http://localhost:6006      Apagar: docker compose -f RA3/IL3.1/docker-compose.phoenix.yml down
+#
+# Phoenix recibe OTLP/HTTP en /v1/traces del puerto 6006. Guarda los datos en el volumen
+# `phoenix-datos` (SQLite). Solo para desarrollo local: sin autenticación.
+services:
+  phoenix:
+    image: arizephoenix/phoenix:version-22.1.0
+    ports:
+      - "127.0.0.1:6006:6006"   # UI y OTLP/HTTP
+    environment:
+      PHOENIX_WORKING_DIR: /mnt/data
+    volumes:
+      - phoenix-datos:/mnt/data
+
+volumes:
+  phoenix-datos:

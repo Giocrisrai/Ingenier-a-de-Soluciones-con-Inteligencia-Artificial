@@ -19,6 +19,7 @@ es el análogo de un **nodo** LangGraph. El `trace_id` identifica *una* petició
 |---------|-------------|
 | `1-traceability_analysis.py` | Script principal con ejemplos de guardado, lectura y análisis de logs de agentes |
 | `2-traceability-practice.ipynb` | Notebook práctico para implementar trazabilidad y depuración |
+| `3-analisis-logs-pandas.ipynb` | Análisis de trazas OpenTelemetry (JSONL) con pandas: árbol por `parent_span_id`, latencia/tokens/costo/errores por paso, tiempo propio, causa de las fallas (error transitorio, bucle, fallo silencioso) y comparación antes/después |
 | `presentacion.md` | Diapositivas de apoyo con conceptos teóricos |
 
 ## Requisitos Previos
@@ -27,6 +28,7 @@ es el análogo de un **nodo** LangGraph. El `trace_id` identifica *una* petició
 |---|---|---|
 | `1-traceability_analysis.py` | No | Es una **simulación pura**: no llama a ningún modelo. Se puede ejecutar sin cuota. |
 | `2-traceability-practice.ipynb` | Sí (`GROQ_API_KEY`) | Hace **13 llamadas reales** a `openai/gpt-oss-20b`, más las del ejercicio final. |
+| `3-analisis-logs-pandas.ipynb` | No | Lee las trazas de `RA3/IL3.1/datos/` (o las que generes con `RA3/IL3.1/5-opentelemetry-genai.py`). No llama a ningún LLM. |
 
 - Dependencias: `uv sync` en la raíz del repo (usa `groq`, `pandas` y `matplotlib`).
 - La credencial se carga igual en Colab (*Secrets*) que en local (archivo `.env`).
@@ -47,9 +49,10 @@ es el análogo de un **nodo** LangGraph. El `trace_id` identifica *una* petició
   en error y no disparar `generacion_respuesta`. El log de esa traza no guarda
   el correo crudo.
 
-El estándar de la industria para estos spans se llama OpenTelemetry. LangSmith
-lo dibuja si hay key. Este módulo lo arma a mano para poder leer el árbol sin
-cuenta.
+El estándar de la industria para estos spans se llama OpenTelemetry. Los scripts 1 y 2
+lo arman a mano para poder leer el árbol sin cuenta; `3-analisis-logs-pandas.ipynb`
+analiza trazas OpenTelemetry reales (convenciones `gen_ai.*`) exportadas a JSONL por
+`RA3/IL3.1/5-opentelemetry-genai.py`, el mismo formato que leen Phoenix o Langfuse.
 
 ## Cómo Empezar
 
