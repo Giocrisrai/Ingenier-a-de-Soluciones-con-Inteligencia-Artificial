@@ -219,7 +219,7 @@ class HierarchicalPlanner:
             
             # Simular ejecución
             task['status'] = "completed"
-            print(f"    ✅ Estado: Completada")
+            print("    ✅ Estado: Completada")
         
         print("\n\n🎉 Plan Jerárquico Completado Exitosamente!")
         

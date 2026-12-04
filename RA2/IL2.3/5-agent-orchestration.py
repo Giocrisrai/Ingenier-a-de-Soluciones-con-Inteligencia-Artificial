@@ -23,7 +23,6 @@ from langchain_groq import ChatGroq
 from openai import RateLimitError as CuotaOpenAI
 from typing import Dict, List, Any
 import os
-import json
 
 from _demo_utils import pause_demo
 
@@ -273,7 +272,7 @@ class Orchestrator:
     
     def generate_report(self):
         """Genera un reporte de actividad"""
-        print(f"\n\n📊 REPORTE DE ORQUESTACIÓN")
+        print("\n\n📊 REPORTE DE ORQUESTACIÓN")
         print("=" * 70)
         
         print(f"\nAgentes activos: {len(self.agents)}")
@@ -360,7 +359,7 @@ def demo_software_development_team():
     results = orchestrator.execute_workflow(workflow)
     
     # Mostrar resultados
-    print(f"\n\n📋 RESUMEN DE RESULTADOS")
+    print("\n\n📋 RESUMEN DE RESULTADOS")
     print("=" * 70)
     for i, result in enumerate(results, 1):
         print(f"\nTarea {i}: {result.get('task', 'N/A')[:50]}...")
@@ -428,7 +427,7 @@ def demo_customer_service():
     ]
     
     # Procesar consultas
-    results = orchestrator.execute_workflow(consultas)
+    orchestrator.execute_workflow(consultas)
     
     # Reporte
     orchestrator.generate_report()
@@ -488,7 +487,7 @@ def demo_research_collaboration():
     ]
     
     # Ejecutar
-    results = orchestrator.execute_workflow(research_workflow)
+    orchestrator.execute_workflow(research_workflow)
     orchestrator.generate_report()
 
 

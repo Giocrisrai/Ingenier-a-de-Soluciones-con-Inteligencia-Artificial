@@ -18,8 +18,7 @@ de alertas que responde a cambios en tiempo real.
 """
 
 # Opcional: .env para extensiones futuras con LLM (esta demo no llama al modelo).
-from typing import Dict, List, Callable, Any
-import os
+from typing import Dict, Callable, Any
 import time
 import random
 
@@ -80,7 +79,7 @@ class ReactiveAgent:
         self.state.update(new_state)
         
         # Mostrar cambios
-        print(f"\n📊 Estado actualizado:")
+        print("\n📊 Estado actualizado:")
         for key, value in new_state.items():
             old_val = old_state.get(key, "N/A")
             print(f"   {key}: {old_val} → {value}")

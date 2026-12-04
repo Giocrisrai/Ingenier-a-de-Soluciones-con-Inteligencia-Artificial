@@ -19,9 +19,8 @@ tareas a su equipo según capacidades y disponibilidad.
 """
 
 from typing import Dict, List, Any
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from enum import Enum
-import os
 
 from _demo_utils import pause_demo
 
@@ -283,11 +282,11 @@ class ResourceAllocator:
     def generate_report(self):
         """Genera reporte de asignación y utilización"""
         print(f"\n\n{'='*70}")
-        print(f"📊 REPORTE DE RECURSOS Y ASIGNACIÓN")
+        print("📊 REPORTE DE RECURSOS Y ASIGNACIÓN")
         print(f"{'='*70}")
         
         # Estadísticas de agentes
-        print(f"\n👥 Utilización de Agentes:")
+        print("\n👥 Utilización de Agentes:")
         for agent in self.agents.values():
             util = agent.utilization()
             bar_length = int(util / 5)
@@ -299,13 +298,13 @@ class ResourceAllocator:
         assigned_tasks = sum(1 for t in self.tasks.values() if t.assigned_to)
         unassigned_tasks = total_tasks - assigned_tasks
         
-        print(f"\n📋 Estado de Tareas:")
+        print("\n📋 Estado de Tareas:")
         print(f"   Total: {total_tasks}")
         print(f"   ✅ Asignadas: {assigned_tasks} ({assigned_tasks/total_tasks*100:.1f}%)")
         print(f"   ⏳ Pendientes: {unassigned_tasks} ({unassigned_tasks/total_tasks*100:.1f}%)")
         
         # Distribución de carga
-        print(f"\n⚖️  Balance de Carga:")
+        print("\n⚖️  Balance de Carga:")
         avg_load = sum(a.current_load for a in self.agents.values()) / len(self.agents)
         print(f"   Carga promedio: {avg_load:.2f} tareas/agente")
         

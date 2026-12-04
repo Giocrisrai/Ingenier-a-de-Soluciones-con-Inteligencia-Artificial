@@ -83,3 +83,15 @@ explicit = true
 
 [tool.uv.sources]
 torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
+
+# --- Lint (ruff) -----------------------------------------------------------------
+# Reglas por defecto (errores reales). En los notebooks se permiten dos cosas que son
+# didácticas a propósito: importar a mitad de celda (cada celda se lee sola) y repetir
+# un import en una celda que muestra una forma alternativa (p. ej. el cliente OpenAI
+# apuntando a Groq con base_url).
+[tool.ruff]
+target-version = "py311"
+extend-exclude = ["deploy/frontend"]
+
+[tool.ruff.lint.per-file-ignores]
+"*.ipynb" = ["E402", "F811", "F401"]

@@ -138,7 +138,7 @@ class TaskDecomposer:
         Returns:
             Diccionario con análisis de complejidad
         """
-        print(f"\n🔍 Analizando complejidad de tarea...")
+        print("\n🔍 Analizando complejidad de tarea...")
         
         prompt = f"""
         Analiza la complejidad de la siguiente tarea y proporciona tu análisis en formato JSON:
@@ -162,7 +162,7 @@ class TaskDecomposer:
             response = self.llm.invoke(prompt)
             analysis = json.loads(response.content)
             
-            print(f"\n📊 Análisis de Complejidad:")
+            print("\n📊 Análisis de Complejidad:")
             print(f"   Nivel: {analysis['complexity_level']}")
             print(f"   Estimación: {analysis['estimated_hours']} horas")
             print(f"   ¿Requiere descomposición?: {analysis['requires_decomposition']}")
@@ -274,7 +274,7 @@ class TaskDecomposer:
             Árbol de descomposición completo
         """
         print(f"\n{'='*70}")
-        print(f"🎯 DESCOMPOSICIÓN RECURSIVA")
+        print("🎯 DESCOMPOSICIÓN RECURSIVA")
         print(f"{'='*70}")
         
         # Analizar complejidad inicial
@@ -339,18 +339,18 @@ class TaskDecomposer:
     def print_summary(self, decomposition: Dict[str, Any]):
         """Imprime resumen de la descomposición"""
         print(f"\n\n{'='*70}")
-        print(f"📋 RESUMEN DE DESCOMPOSICIÓN")
+        print("📋 RESUMEN DE DESCOMPOSICIÓN")
         print(f"{'='*70}")
         
-        print(f"\n🎯 Tarea Principal:")
+        print("\n🎯 Tarea Principal:")
         print(f"   {decomposition['main_task']}")
         
-        print(f"\n📊 Estadísticas:")
+        print("\n📊 Estadísticas:")
         print(f"   Total de sub-tareas: {decomposition['total_subtasks']}")
         print(f"   Horas estimadas: {decomposition['total_estimated_hours']:.1f}h")
         print(f"   Días estimados: {decomposition['total_estimated_hours']/8:.1f} días")
         
-        print(f"\n📝 Sub-tareas Detalladas:")
+        print("\n📝 Sub-tareas Detalladas:")
         for i, item in enumerate(decomposition['subtasks'], 1):
             task = item['task']
             print(f"\n{i}. {task.title}")
@@ -392,7 +392,7 @@ def demo_software_project():
     decomposer.print_summary(result)
     
     # Generar datos de Gantt
-    print(f"\n\n📅 CRONOGRAMA ESTIMADO (Diagrama de Gantt):")
+    print("\n\n📅 CRONOGRAMA ESTIMADO (Diagrama de Gantt):")
     print("="*70)
     gantt_data = decomposer.generate_gantt_data(result)
     
@@ -442,7 +442,7 @@ def demo_event_planning():
     decomposer.print_summary(result)
     
     # Análisis de prioridades
-    print(f"\n\n🎯 ANÁLISIS DE PRIORIDADES:")
+    print("\n\n🎯 ANÁLISIS DE PRIORIDADES:")
     print("="*70)
     
     high_priority = [st["task"] for st in result["subtasks"] if st["task"].priority == "alta"]

@@ -20,7 +20,6 @@ urbano. En IA, esto permite sistemas más robustos y adaptables.
 
 from typing import List, Tuple, Dict, Any
 from dataclasses import dataclass
-import os
 import random
 import time
 

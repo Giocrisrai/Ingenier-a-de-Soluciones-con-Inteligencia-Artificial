@@ -135,7 +135,7 @@ if __name__ == "__main__":
 
     # Cargar configuracion
     config = Configuracion.desde_entorno()
-    print(f"\nConfiguracion cargada:")
+    print("\nConfiguracion cargada:")
     print(f"  Modelo: {config.modelo}")
     print(f"  URL base: {config.api_base_url}")
     print(f"  Reintentos: {config.max_reintentos}")
