@@ -14,6 +14,7 @@ Este módulo se divide en los siguientes cuadernos de Jupyter, diseñados para g
 2.  **`2-text-chunking.py`**: Explora diferentes estrategias para dividir texto en fragmentos (chunks), un paso crucial para la eficiencia del recuperador. **No es un notebook, sino una app de Streamlit**: se lanza desde la terminal con `streamlit run RA1/IL1.3/2-text-chunking.py` (no necesita API key: solo divide texto).
 3.  **`3-embeddings-simple-rag.ipynb`**: Muestra cómo generar embeddings a partir de fragmentos de texto y cómo utilizarlos para construir un sistema RAG básico.
 4.  **`4-vector-rag.ipynb`**: Avanza hacia una implementación más robusta utilizando una base de datos vectorial para almacenar y consultar eficientemente los embeddings.
+5.  **`5-rag-hibrido-externo.ipynb`**: Combina una fuente **interna** (políticas de una empresa ficticia, en `datos/politicas_internas.json`) con una **externa** (API pública de Wikipedia en español, con fixture offline en `datos/wikipedia_fixture.json`). Implementa recuperación híbrida (BM25 con `bm25s` + vectorial, fusión con Reciprocal Rank Fusion y rerank), la evalúa con recall@k y MRR, enruta cada pregunta a la fuente adecuada, controla el tamaño del contexto y responde con citas (`[interna:POL-03]`, `[externa:<url>]`). Corre sin clave ni red en modo simulado.
 
 ## Objetivos de Aprendizaje
 
@@ -24,6 +25,7 @@ Al finalizar este módulo, serás capaz de:
 -   Aplicar técnicas de text chunking para procesar documentos.
 -   Utilizar modelos de embeddings para convertir texto en representaciones vectoriales.
 -   Integrar una base de datos vectorial para crear un sistema RAG escalable.
+-   Combinar fuentes internas y externas con recuperación híbrida (BM25 + vectores + RRF + rerank), medirla y citar la procedencia de cada fragmento.
 
 ## Arquitectura del RAG en este módulo: dos proveedores, no uno
 

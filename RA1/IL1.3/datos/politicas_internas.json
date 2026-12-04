@@ -1,0 +1,85 @@
+{
+  "empresa": "Andes Retail (ficticia)",
+  "documentos": [
+    {
+      "id": "POL-01",
+      "titulo": "Clasificación de la información",
+      "texto": "Toda la información de Andes Retail se clasifica en cuatro niveles: pública, interna, confidencial y restringida. El dueño de cada activo asigna el nivel al crearlo. Los datos de clientes y las cuentas bancarias de proveedores son siempre confidenciales o superiores."
+    },
+    {
+      "id": "POL-02",
+      "titulo": "Contraseñas y segundo factor",
+      "texto": "Las contraseñas de los sistemas corporativos tienen al menos 14 caracteres y no se reutilizan. El segundo factor de autenticación (MFA) es obligatorio para correo, VPN y el ERP. Está prohibido compartir credenciales, incluso con la jefatura directa."
+    },
+    {
+      "id": "POL-03",
+      "titulo": "Respaldo y recuperación",
+      "texto": "Los sistemas críticos se respaldan cada noche en un sitio distinto al de producción. El objetivo de punto de recuperación (RPO) es de 24 horas y el objetivo de tiempo de recuperación (RTO) es de 8 horas. Las copias se conservan 30 días y la restauración se prueba cada trimestre."
+    },
+    {
+      "id": "POL-04",
+      "titulo": "Datos personales de clientes",
+      "texto": "Solo se recolectan los datos personales estrictamente necesarios para la venta y el despacho. Cada tratamiento debe tener una finalidad declarada y los datos se eliminan 24 meses después de la última compra. Las solicitudes de acceso o supresión se responden en un máximo de 15 días hábiles."
+    },
+    {
+      "id": "POL-05",
+      "titulo": "Respuesta a incidentes",
+      "texto": "Todo incidente de seguridad se informa al CSIRT interno dentro de la primera hora desde que se detecta. El CSIRT clasifica la gravedad, contiene el daño y decide si corresponde notificar a la autoridad dentro de las 72 horas siguientes. Nadie debe borrar evidencia antes de que el CSIRT lo autorice."
+    },
+    {
+      "id": "POL-06",
+      "titulo": "Dispositivos personales (BYOD)",
+      "texto": "Los celulares personales solo acceden al correo corporativo mediante la aplicación administrada por TI. El equipo debe tener bloqueo de pantalla y cifrado activos. Si se pierde, el colaborador avisa de inmediato para borrar de forma remota solo el perfil corporativo."
+    },
+    {
+      "id": "POL-07",
+      "titulo": "Acceso remoto",
+      "texto": "Desde fuera de las oficinas, los sistemas internos se alcanzan únicamente a través de la VPN corporativa. La sesión expira tras 12 horas y exige MFA en cada conexión. No se permite el acceso desde equipos públicos como cibercafés o computadores de hoteles."
+    },
+    {
+      "id": "POL-08",
+      "titulo": "Proveedores y terceros",
+      "texto": "Antes de contratar a un proveedor que maneje datos de Andes Retail se evalúa su nivel de seguridad con un cuestionario estándar. El contrato incluye cláusulas de confidencialidad, aviso de incidentes en 48 horas y derecho de auditoría. La evaluación se repite cada año."
+    },
+    {
+      "id": "POL-09",
+      "titulo": "Correo sospechoso y phishing",
+      "texto": "Ante un correo sospechoso no se abren enlaces ni adjuntos y se usa el botón Reportar de la bandeja. TI realiza simulacros de suplantación cada trimestre; quien cae en un simulacro recibe una micro-capacitación, no una sanción. Los reportes se revisan en un máximo de 4 horas hábiles."
+    },
+    {
+      "id": "POL-10",
+      "titulo": "Teletrabajo",
+      "texto": "El teletrabajo se realiza con el equipo entregado por la empresa y en un lugar donde terceros no vean la pantalla. Las videollamadas con información confidencial se hacen con auriculares. Los documentos impresos en casa deben destruirse al terminar la jornada."
+    },
+    {
+      "id": "POL-11",
+      "titulo": "Uso de IA generativa",
+      "texto": "Solo se pueden usar las herramientas de IA generativa aprobadas por TI. Está prohibido pegar en asistentes públicos datos de clientes, contratos o código fuente propio. Todo texto producido con IA que salga hacia un cliente debe ser revisado por una persona antes de enviarse."
+    },
+    {
+      "id": "POL-12",
+      "titulo": "Retención y eliminación de documentos",
+      "texto": "Los documentos tributarios se conservan seis años y los contratos laborales mientras dure la relación más cinco años. Al vencer el plazo, el área dueña solicita la eliminación segura. Los discos retirados se destruyen físicamente y se deja acta."
+    },
+    {
+      "id": "POL-13",
+      "titulo": "Parches y vulnerabilidades",
+      "texto": "Las vulnerabilidades críticas se corrigen en un máximo de 7 días y las altas en 30 días. TI ejecuta un escaneo mensual de los servidores y publica el avance en el tablero de riesgos. Si un parche no puede aplicarse, se documenta una excepción aprobada por el CISO."
+    },
+    {
+      "id": "POL-14",
+      "titulo": "Control de accesos y privilegios mínimos",
+      "texto": "Cada persona recibe solo los permisos que necesita para su cargo. Las jefaturas revisan los accesos de su equipo cada seis meses y TI retira las cuentas de quienes se desvinculan el mismo día. Las cuentas de administrador son nominales y se registran todas sus acciones."
+    },
+    {
+      "id": "POL-15",
+      "titulo": "Seguridad física en tiendas y bodegas",
+      "texto": "Las bodegas se cierran con tarjeta de acceso y las cámaras guardan sus grabaciones durante 60 días. Los visitantes se registran en recepción y usan credencial visible. Los equipos de caja se anclan al mueble y nunca se dejan sesiones abiertas."
+    },
+    {
+      "id": "POL-16",
+      "titulo": "Capacitación anual obligatoria",
+      "texto": "Todo el personal completa cada año el curso de seguridad de la información dentro de los primeros dos meses de contratación o renovación. El cumplimiento se informa a las jefaturas cada trimestre. Quien no lo complete pierde el acceso a sistemas no esenciales hasta regularizar."
+    }
+  ]
+}

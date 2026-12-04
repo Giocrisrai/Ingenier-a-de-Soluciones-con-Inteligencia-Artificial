@@ -1,0 +1,86 @@
+[
+  {
+    "type": "standard",
+    "title": "Protección de datos personales",
+    "titles": {
+      "canonical": "Protección_de_datos_personales"
+    },
+    "extract": "Conjunto de normas y prácticas que buscan que las personas controlen la información que las identifica. Suele exigir que quien la trate tenga una finalidad legítima, recoja solo lo necesario y permita a los titulares consultar, corregir o pedir la eliminación de sus datos.",
+    "content_urls": {
+      "desktop": {
+        "page": "https://es.wikipedia.org/wiki/Protección_de_datos_personales"
+      }
+    },
+    "nota": "fixture escrita por el curso, no es texto de Wikipedia"
+  },
+  {
+    "type": "standard",
+    "title": "Reglamento General de Protección de Datos",
+    "titles": {
+      "canonical": "Reglamento_General_de_Protección_de_Datos"
+    },
+    "extract": "Norma de la Unión Europea que unifica las reglas de tratamiento de datos personales en sus países miembros. Obliga a informar con transparencia, reconoce derechos como el acceso o el olvido, exige notificar brechas de seguridad en plazos acotados y prevé multas elevadas por incumplimiento.",
+    "content_urls": {
+      "desktop": {
+        "page": "https://es.wikipedia.org/wiki/Reglamento_General_de_Protección_de_Datos"
+      }
+    },
+    "nota": "fixture escrita por el curso, no es texto de Wikipedia"
+  },
+  {
+    "type": "standard",
+    "title": "Ciberseguridad",
+    "titles": {
+      "canonical": "Ciberseguridad"
+    },
+    "extract": "Disciplina que reúne técnicas, procesos y controles para proteger sistemas, redes y datos frente a accesos no autorizados, daños o interrupciones. Se organiza en prevención, detección y respuesta, y combina medidas técnicas con formación de las personas.",
+    "content_urls": {
+      "desktop": {
+        "page": "https://es.wikipedia.org/wiki/Ciberseguridad"
+      }
+    },
+    "nota": "fixture escrita por el curso, no es texto de Wikipedia"
+  },
+  {
+    "type": "standard",
+    "title": "Phishing",
+    "titles": {
+      "canonical": "Phishing"
+    },
+    "extract": "Técnica de engaño en la que un atacante se hace pasar por una entidad de confianza, casi siempre por correo o mensajería, para que la víctima entregue contraseñas o datos financieros, o abra archivos maliciosos. Se combate con atención a los remitentes, filtros y capacitación.",
+    "content_urls": {
+      "desktop": {
+        "page": "https://es.wikipedia.org/wiki/Phishing"
+      }
+    },
+    "nota": "fixture escrita por el curso, no es texto de Wikipedia"
+  },
+  {
+    "type": "standard",
+    "title": "Autenticación de dos factores",
+    "titles": {
+      "canonical": "Autenticación_de_dos_factores"
+    },
+    "extract": "Método de verificación de identidad que pide dos pruebas de categorías distintas, por ejemplo algo que se sabe (una clave) y algo que se posee (un teléfono o una llave física). Reduce el riesgo de que una contraseña robada baste para entrar a una cuenta.",
+    "content_urls": {
+      "desktop": {
+        "page": "https://es.wikipedia.org/wiki/Autenticación_de_dos_factores"
+      }
+    },
+    "nota": "fixture escrita por el curso, no es texto de Wikipedia"
+  },
+  {
+    "type": "standard",
+    "title": "Copia de seguridad",
+    "titles": {
+      "canonical": "Copia_de_seguridad"
+    },
+    "extract": "Duplicado de datos guardado aparte para poder restaurarlos tras una pérdida, falla o ataque. Las copias pueden ser completas, incrementales o diferenciales, y su utilidad depende de guardarlas en otro lugar y de comprobar periódicamente que se pueden recuperar.",
+    "content_urls": {
+      "desktop": {
+        "page": "https://es.wikipedia.org/wiki/Copia_de_seguridad"
+      }
+    },
+    "nota": "fixture escrita por el curso, no es texto de Wikipedia"
+  }
+]
