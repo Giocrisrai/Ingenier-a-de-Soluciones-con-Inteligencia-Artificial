@@ -60,7 +60,7 @@ Based on notebook imports and course materials:
 - LangSmith experiments: `Client().evaluate(...)`; `langsmith.evaluation.evaluate` is deprecated.
 - `langchain-huggingface` + `sentence-transformers`: local embeddings for RAG
 - Agent frameworks: LangGraph (`create_agent` / `StateGraph`), LangChain classic (`AgentExecutor` as contrast), CrewAI (LiteLLM — model ids need the `groq/` prefix)
-- Observability tools: LangSmith, Langfuse, Arize for monitoring
+- Observability tools: LangSmith; OpenTelemetry GenAI traces exportable via OTLP to Arize Phoenix or Langfuse (optional)
 - Standard Python libraries: `os`, `pandas`, `requests`
 
 ### Canonical Code Patterns
@@ -92,6 +92,27 @@ keep that dual pattern when editing them. Free-tier limits (Aug 2026): both gpt-
 30 req/min, 8K tokens/min and **200K tokens/day**. Prefer `GROQ_MODEL_FAST` (`openai/gpt-oss-20b`)
 for high-volume loops; it is ~2× faster. Add `reasoning_effort="low"` on `ChatGroq` so gpt-oss
 puts the answer in `content` instead of only in the reasoning field.
+
+### Notebooks that run without keys (2027-1)
+New notebooks define `MODO_SIMULADO = os.getenv("MODO_SIMULADO") == "1" or not os.getenv("GROQ_API_KEY")`.
+Without a key they swap `ChatGroq` for a simulated chat model (a `GenericFakeChatModel` subclass whose
+`bind_tools` returns `self`, or a small reactive `BaseChatModel`) and HuggingFace embeddings for
+"lexical embeddings" (`HashingVectorizer` char n-grams, 384 dims). `tests/notebooks/test_notebooks_simulados.py`
+executes every notebook containing `MODO_SIMULADO` (or with metadata `isy0101.ci_sin_clave: true`) with nbclient
+in CI. Keep that contract when adding notebooks. Generated files go to `salidas/` next to the notebook (gitignored);
+versioned fixtures go to `datos/`.
+
+### Observability, MCP and evaluation (2027-1)
+- Traces: OpenTelemetry with GenAI semantic conventions (`opentelemetry.semconv._incubating.attributes.gen_ai_attributes`),
+  instrumented through a LangChain `AgentMiddleware` (`wrap_model_call` / `wrap_tool_call`) in
+  `RA3/IL3.1/5-opentelemetry-genai.py`. Custom attributes use `app.*`, never `gen_ai.*`. The JSONL span format
+  written there is the contract read by `RA3/IL3.2/3-analisis-logs-pandas.ipynb` and `RA3/IL3.1/6-dashboard-streamlit.py`.
+- MCP: official SDK `mcp` (1.x while CrewAI pins `mcp<2`), `FastMCP` server over stdio, `langchain-mcp-adapters`.
+- Hybrid RAG: `bm25s` + `InMemoryVectorStore` + RRF.
+- DeepEval and RAGAS are NOT in `uv.lock` (deepeval pins `click<8.4`, which downgrades huggingface-hub/transformers;
+  ragas requires `langchain-community`). Use `uv run --with deepeval==4.3.7 …`; CI runs `tests/ra1/test_rag_deepeval.py` that way.
+- Course map and IL numbering equivalence (syllabus vs. folder names): `docs/mapa_curso.md`. Folder names stay.
+- Never add institutional course-plan material (evaluations, rubrics, weights) to the repo; `main_files/` is gitignored.
 
 ### Tool calling on Groq
 Groq retired `llama-3.3-70b-versatile` and `llama-3.1-8b-instant` on 16 Aug 2026.

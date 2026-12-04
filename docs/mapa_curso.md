@@ -35,19 +35,39 @@ Cuando cites un código en clase, di de cuál hablas: "IL1.2 del programa (RAG),
 |---|---|---|---|---|
 | 1-2 | EA1 | Fundamentos de LLM y conexión por API | IL1.1 | `RA1/IL1.1/1-groq_model_api.ipynb`, `2-langchain_model_api.ipynb`, `3-langchain_streaming.ipynb`, `4-langchain_memory.ipynb`, `practica_1.ipynb` |
 | 3 | EA1 | Técnicas de prompt engineering | IL1.1 | `RA1/IL1.2/1-zero-shot-prompting.ipynb` … `5-prompt-optimization.ipynb`, `prompting.md` |
-| 4-5 | EA1 | RAG, evaluación y optimización | IL1.2, IL1.3, IL1.4 | `RA1/IL1.3/1-basic-rag.ipynb` … `4-vector-rag.ipynb`; `RA1/IL1.4/1-evaluation-metrics.ipynb`, `2-langsmith-evaluation.ipynb` |
+| 4-5 | EA1 | RAG, evaluación y optimización | IL1.2, IL1.3, IL1.4 | `RA1/IL1.3/1-basic-rag.ipynb` … `4-vector-rag.ipynb`, **`5-rag-hibrido-externo.ipynb`** (fuente interna + externa, BM25 + vectores + rerank); `RA1/IL1.4/1-evaluation-metrics.ipynb`, `2-langsmith-evaluation.ipynb`, **`3-evaluacion-rag-deepeval.ipynb`** |
 | 6 | EA1 | Evaluación parcial 1 | IL1.1-IL1.4 | — |
 | 7-8 | EA2 | Arquitectura y frameworks de agentes | IL2.1 | `RA2/IL2.1/1-agent-fundamentals.ipynb` … `4-crewai-agent.ipynb`, `5-criterio-frameworks.md` |
-| 9 | EA2 | Memoria e integración de herramientas | IL2.2 | `RA2/IL2.2/1-memory-agent.ipynb`, `2-memory-agent-advanced.ipynb`, `3-herramientas-externas.ipynb` |
+| 9 | EA2 | Memoria e integración de herramientas | IL2.2 | `RA2/IL2.2/1-memory-agent.ipynb`, `2-memory-agent-advanced.ipynb`, `3-herramientas-externas.ipynb`, **`4-memoria-largo-plazo.ipynb`**, **`5-mcp-real.ipynb`** + `mcp_servidor_inventario.py` |
 | 10-11 | EA2 | Planificación y orquestación; documentación | IL2.3, IL2.4 | `RA2/IL2.3/` (empezar por `0-guia-pedagogica.md` y `4-langgraph-multiagente.ipynb`), `RA2/IL2.4/0-arquitectura-ra2.md` |
 | 12 | EA2 | Evaluación parcial 2 | IL2.1-IL2.4 | — |
-| 13-14 | EA3 | Observabilidad y métricas de rendimiento | IL3.1 | `RA3/0-puente-ra2.md`, `RA3/IL3.1/1-observability_tools.py`, `2-observability-practice.ipynb`, `3-observar-grafo.py` |
-| 15 | EA3 | Trazabilidad y procesamiento de logs | IL3.2 | `RA3/IL3.2/1-traceability_analysis.py`, `2-traceability-practice.ipynb` |
-| 16 | EA3 | Seguridad, ética y escalabilidad | IL3.3, IL3.4 | `RA3/IL3.3/`, `RA3/IL3.4/`, `RA3/IL3.5/` (extra) |
+| 13-14 | EA3 | Observabilidad y métricas de rendimiento | IL3.1 | `RA3/0-puente-ra2.md`, `RA3/IL3.1/1-observability_tools.py`, `2-observability-practice.ipynb`, `3-observar-grafo.py`, **`4-metricas-precision-consistencia.ipynb`**, **`5-opentelemetry-genai.py`**, **`6-dashboard-streamlit.py`** |
+| 15 | EA3 | Trazabilidad y procesamiento de logs | IL3.2 | `RA3/IL3.2/1-traceability_analysis.py`, `2-traceability-practice.ipynb`, **`3-analisis-logs-pandas.ipynb`** |
+| 16 | EA3 | Seguridad, ética y escalabilidad | IL3.3, IL3.4 | `RA3/IL3.3/` (incluye **`3-marco-normativo-y-privacidad.md`** y **`4-red-team-rag-y-agentes.ipynb`**), `RA3/IL3.4/`, [`docs/plantilla_informe_mejoras.md`](plantilla_informe_mejoras.md), `RA3/IL3.5/` (extra) |
 | 17 | EA3 | Evaluación parcial 3 | IL3.1-IL3.4 | — |
 | 18 | Cierre | Evaluación final transversal | todos | `deploy/` como referencia de solución completa |
 
-## 3. Rutas antiguas que aún circulan
+En **negrita**, el material agregado para 2027-1. Todo lo nuevo corre sin `GROQ_API_KEY`
+en modo simulado (así lo prueba la CI); con clave usa Groq de verdad.
+
+## 3. Cobertura de los indicadores
+
+| IL (programa) | Cobertura | Lo que la completa en 2027-1 |
+|---|---|---|
+| IL1.1 prompts | completa | — (salida estructurada con Pydantic aparece en los jueces de IL1.4/IL3.1 y en el enrutador de IL1.3) |
+| IL1.2 RAG interno + externo | completa | `RA1/IL1.3/5-rag-hibrido-externo.ipynb` |
+| IL1.3 arquitectura y control de contexto | parcial | control de contexto en `5-rag-hibrido-externo.ipynb`; falta una sección "pipeline RAG" en la plantilla C4/ADR |
+| IL1.4 justificación y limitaciones | completa | `RA1/IL1.4/3-evaluacion-rag-deepeval.ipynb` (métricas RAG, juez LLM, umbrales) |
+| IL2.1 agentes con herramientas | completa | — |
+| IL2.2 memoria y recuperación | completa | `RA2/IL2.2/4-memoria-largo-plazo.ipynb`, `5-mcp-real.ipynb` |
+| IL2.3 planificación | completa | — |
+| IL2.4 documentación | completa | — |
+| IL3.1 métricas (precisión, latencia, consistencia) | completa | `4-metricas-precision-consistencia.ipynb`, `5-opentelemetry-genai.py`, `6-dashboard-streamlit.py` |
+| IL3.2 análisis de logs y trazas | completa | `RA3/IL3.2/3-analisis-logs-pandas.ipynb` |
+| IL3.3 seguridad, ética, normativa, privacidad | completa | `RA3/IL3.3/3-marco-normativo-y-privacidad.md`, `4-red-team-rag-y-agentes.ipynb` |
+| IL3.4 mejoras con evidencia | completa | variantes base/mejorada + pestaña "Antes / después" del dashboard + `docs/plantilla_informe_mejoras.md` |
+
+## 4. Rutas antiguas que aún circulan
 
 Parte del material de clase heredado cita rutas del repositorio original (anterior al cambio a
 Groq). Equivalencias:

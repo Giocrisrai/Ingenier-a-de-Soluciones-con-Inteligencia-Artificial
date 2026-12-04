@@ -29,7 +29,7 @@ Estados usados en el documento:
 | Pisos de versión antiguos (`groq>=0.11`, `langgraph>=0.3`, `langchain-groq>=0.2`, `langsmith>=0.3`, `streamlit>=1.30`, …) | `pyproject.toml`, `requirements.txt` | Pisos engañosos. Con `pip install -r requirements.txt` se podían resolver versiones sin `create_agent` ni `InMemorySaver`. | Pisos alineados con lo que el código usa (`langgraph>=1`, `langchain-groq>=1`, `langsmith>=0.5`, `groq>=1`, `openai>=2`, `streamlit>=1.60`). `langchain-core` pasa a dependencia directa. | **Aplicado** (`8fbb514`) | PyPI |
 | Lock con versiones de mediados de 2026 | `uv.lock` | Desactualizado | `uv lock --upgrade`: groq 0.37.1→1.7.0, langchain 1.4.3→1.5.2, langchain-core 1.6.6→1.9.0, langchain-classic 1.0.8→1.1.0, langgraph 1.2.12→1.2.25, langsmith 0.14.1→0.16.7, crewai 1.15.23→1.15.48, litellm 1.103→1.105.3, streamlit 1.64→1.68, fastapi 0.142→0.165.1, transformers 5.17→5.24.1, torch 2.14→2.15 | **Aplicado** (`8fbb514`) | PyPI (fecha de consulta: 3 dic 2026) |
 | `openai` 2.x (la última versión es 3.63.0) | `uv.lock` | **Vigente pero bloqueado**. `crewai` 1.15.48 exige `openai>=2.30,<3`. | Ninguno por ahora. La 3.0 solo cambia el cliente HTTP por defecto (HTTPX2), no `chat.completions`. | Sin acción. El backend de `deploy/` no usa lock y ya instala openai 3.63; se probó en Docker (ver §3). | [CHANGELOG openai-python](https://raw.githubusercontent.com/openai/openai-python/main/CHANGELOG.md) · [crewai 1.15.48 en PyPI](https://pypi.org/pypi/crewai/1.15.48/json) |
-| `mcp` 1.30 (la última es 2.3.0, que implementa la especificación 2026-07-28) | `uv.lock` (dependencia transitiva) | **Bloqueado** por `crewai` (`mcp>=1.30,<2`) | `mcp>=2` cuando CrewAI lo permita | Sin acción. Hay una decisión pendiente para el profesor (§5). | [mcp en PyPI](https://pypi.org/project/mcp/) · [Versionado MCP](https://modelcontextprotocol.io/specification/versioning) |
+| `mcp` 1.30 (la última es 2.3.0, que implementa la especificación 2026-07-28) | `uv.lock` (desde 2027-1 también dependencia directa, por `RA2/IL2.2/5-mcp-real.ipynb`) | **Bloqueado** por `crewai` (`mcp>=1.30,<2`) | `mcp>=2` cuando CrewAI lo permita | Sin acción. Hay una decisión pendiente para el profesor (§5). | [mcp en PyPI](https://pypi.org/project/mcp/) · [Versionado MCP](https://modelcontextprotocol.io/specification/versioning) |
 | OpenAI Swarm (`git+https://github.com/openai/swarm`) | `RA2/IL2.3/Swarm_101.ipynb` celdas 0, 2 y 6 | **Reemplazado** según su propio README: "Swarm is now replaced by the OpenAI Agents SDK". No está en PyPI. | `openai-agents` 0.26.2 (handoffs; acepta proveedores compatibles vía `OpenAIChatCompletionsModel`), o el *handoff* de LangGraph que ya está en `4-langgraph-multiagente.ipynb` | **Propuesta** (§4, P6). Es un cambio pedagógico. El notebook ya advierte que es material histórico. | [openai/swarm](https://github.com/openai/swarm) · [Agents SDK: modelos](https://openai.github.io/openai-agents-python/models/) |
 | `langchain_classic` (`AgentExecutor`, `create_openai_tools_agent`, `create_react_agent` por prompt) | `RA2/IL2.1/3-langchain-agent.ipynb`; `RA2/IL2.3/1-basic_planning.py:14`; `1-langchain_planning.py:11`; `2-hierarchical-planning.py:25` | **Vigente como legado**. `langchain-classic` 1.1.0 salió el 23 de noviembre de 2026 y no tiene fecha de fin. Su README recomienda usar `langchain`. | — | Sin acción. El curso ya lo usa solo como contraste, y lo dice. | [langchain-classic en PyPI](https://pypi.org/pypi/langchain-classic/json) |
 | `langgraph.prebuilt.create_react_agent` | No se usa. Solo se menciona como deprecado en IL2.1. | **deprecado** (`LangGraphDeprecatedSinceV10`) | `langchain.agents.create_agent` | Ya estaba resuelto | Código de langgraph |
@@ -101,15 +101,15 @@ probarlo con clave.
 
 | # | Propuesta | Dónde | Por qué ahora | Esfuerzo |
 |---|---|---|---|---|
-| P1 | **LLM-as-judge de verdad.** Hoy el experimento de LangSmith corre con `evaluators=[]` (`RA1/IL1.4/2-langsmith-evaluation.ipynb:933`). Se propone agregar un juez de "correctness" y otro de "groundedness" con `openevals` (0.2.5) o un juez propio con salida estructurada, y mostrar el desacuerdo juez-humano en 5 casos. | IL1.4 | Evaluar agentes con jueces LLM es hoy la práctica estándar, y el notebook ya trae el dataset. | 4–6 h |
+| P1 | **Aplicado (§6)** en `RA3/IL3.1/4-metricas-precision-consistencia.ipynb` y `RA1/IL1.4/3-evaluacion-rag-deepeval.ipynb`; el experimento de LangSmith sigue con `evaluators=[]`. **LLM-as-judge de verdad.** Hoy el experimento de LangSmith corre con `evaluators=[]` (`RA1/IL1.4/2-langsmith-evaluation.ipynb:933`). Se propone agregar un juez de "correctness" y otro de "groundedness" con `openevals` (0.2.5) o un juez propio con salida estructurada, y mostrar el desacuerdo juez-humano en 5 casos. | IL1.4 | Evaluar agentes con jueces LLM es hoy la práctica estándar, y el notebook ya trae el dataset. | 4–6 h |
 | P2 | **Structured outputs.** Usar `ChatGroq(...).with_structured_output(Esquema, method="json_schema", strict=True)`. Groq soporta `strict` en ambos gpt-oss. Sirve para los ejercicios de IL1.2 que hoy parsean JSON a mano (`json.loads` en zero-shot, few-shot y prompt-optimization) y para el juez de P1. | IL1.2 / IL2.1 | Reemplaza el "parsea el JSON y reza". Ojo: la página de Groq se contradice (en una tabla dice "Limited"), así que hay que probarlo con clave antes de clase. | 3–4 h |
-| P3 | **MCP real** en vez de la simulación (`RA2/IL2.2/3-herramientas-externas.ipynb` celdas 32–35). Un servidor `FastMCP` de 20 líneas, un cliente stdio que liste y llame herramientas (sin LLM, con test en pytest) y luego `langchain-mcp-adapters` con `create_agent`. | IL2.2 | MCP es el estándar de facto, y Groq además acepta MCP remoto en su Responses API (beta). **Bloqueo:** CrewAI fija `mcp<2`, así que el entorno del curso solo tiene el SDK 1.x (especificación anterior, que sigue soportada por compatibilidad). Ver §5. | 4–6 h |
+| P3 | **Aplicado (§6)** junto a la simulación, con mcp 1.30. **MCP real** en vez de la simulación (`RA2/IL2.2/3-herramientas-externas.ipynb` celdas 32–35). Un servidor `FastMCP` de 20 líneas, un cliente stdio que liste y llame herramientas (sin LLM, con test en pytest) y luego `langchain-mcp-adapters` con `create_agent`. | IL2.2 | MCP es el estándar de facto, y Groq además acepta MCP remoto en su Responses API (beta). **Bloqueo:** CrewAI fija `mcp<2`, así que el entorno del curso solo tiene el SDK 1.x (especificación anterior, que sigue soportada por compatibilidad). Ver §5. | 4–6 h |
 | P4 | **Guardrails con modelo** como segunda capa del guardrail por reglas: `meta-llama/llama-prompt-guard-2-86m` para inyección y `openai/gpt-oss-safeguard-20b` para políticas, ambos en Groq (preview). Que el alumno mida falsos positivos y negativos contra los tests de evasión que ya existen (`tests/deploy/test_guardrails_evasion.py`). | IL3.3 / IL3.5 | Cierra el hueco que `mapa-owasp-2026.md` declara para LLM01 ("una instrucción dentro de un documento no se mira"). Al estar en preview, conviene dejarlo como opcional. | 4–6 h |
-| P5 | **OpenTelemetry GenAI.** Instrumentar `deploy/backend` con spans `gen_ai.*` (modelo, tokens de entrada y salida, latencia) exportados a consola o Jaeger con `docker compose`. Hoy RA3 solo nombra OpenTelemetry. | IL3.1 / IL3.2 | Es el vocabulario común de LangSmith, Langfuse y Phoenix. Hay que advertir que las convenciones siguen en estado *Development* y que desde la v1.42 viven en un repositorio aparte ([semconv GenAI](https://opentelemetry.io/docs/specs/semconv/gen-ai/)). | 6–8 h |
+| P5 | **Aplicado (§6)** sobre un agente `create_agent` (no sobre `deploy/backend`). **OpenTelemetry GenAI.** Instrumentar `deploy/backend` con spans `gen_ai.*` (modelo, tokens de entrada y salida, latencia) exportados a consola o Jaeger con `docker compose`. Hoy RA3 solo nombra OpenTelemetry. | IL3.1 / IL3.2 | Es el vocabulario común de LangSmith, Langfuse y Phoenix. Hay que advertir que las convenciones siguen en estado *Development* y que desde la v1.42 viven en un repositorio aparte ([semconv GenAI](https://opentelemetry.io/docs/specs/semconv/gen-ai/)). | 6–8 h |
 | P6 | **Swarm_101 → OpenAI Agents SDK** (`openai-agents` con `OpenAIChatCompletionsModel` apuntando a Groq y `set_tracing_disabled(True)`), o bien retirar el notebook y quedarse con el *handoff* de LangGraph. | IL2.3 | Swarm está oficialmente reemplazado. El Agents SDK sigue en 0.x y no documenta Groq, así que habría que probarlo. Retirarlo cuesta 1 h. | 1 h (retirar) / 4–6 h (migrar) |
 | P7 | **Humano en el bucle**: `interrupt()` de LangGraph o el middleware de aprobación de `create_agent` antes de una tool irreversible. | IL2.2 / IL3.3 | Es el control que `mapa-owasp-2026.md` deja "en la defensa" para LLM03 (Excessive Agency) y ASI02. | 3–4 h |
 | P8 | **Mapa de protocolos**: A2A (v1.0 estable, Linux Foundation) frente a MCP, y `AGENTS.md`. Solo conceptual. | `RA2/IL2.3/4-tendencias-multiagente.md` | Hoy A2A solo aparece de pasada en IL3.4. | 1–2 h |
-| P9 | **Marco regulatorio y gobernanza** (EU AI Act, NIST AI RMF / ISO 42001, discusión legislativa en Chile). | IL3.3 | Hoy no hay ninguna mención en el repositorio. **No verifiqué el estado vigente de cada marco en esta revisión**: hay que contrastarlo antes de escribir. | 2–3 h |
+| P9 | **Aplicado (§6)** con fuentes verificadas el 3-dic-2026. **Marco regulatorio y gobernanza** (EU AI Act, NIST AI RMF / ISO 42001, discusión legislativa en Chile). | IL3.3 | Hoy no hay ninguna mención en el repositorio. **No verifiqué el estado vigente de cada marco en esta revisión**: hay que contrastarlo antes de escribir. | 2–3 h |
 
 No se proponen (por ahora): migrar a la Responses API de Groq (sigue en beta y sin estado),
 subir a Python 3.14 (lo bloquea CrewAI) ni sumar más frameworks.
@@ -126,3 +126,74 @@ subir a Python 3.14 (lo bloquea CrewAI) ni sumar más frameworks.
    llamó a la API real.
 4. ¿Cuáles de las propuestas P1–P9 entran en 2027-1? Mi orden sugerido es P1+P2 (comparten
    código), luego P3 y después P4.
+
+## 6. Alineación con el programa de la asignatura (material nuevo 2027-1)
+
+Segunda pasada del 3 de diciembre de 2026: se cruzó el repositorio con el programa de la
+asignatura (12 indicadores de logro) y se agregó material **propio** donde la cobertura era
+parcial. El mapa EA ↔ IL ↔ notebook ↔ semana y la equivalencia de numeración están en
+[`mapa_curso.md`](mapa_curso.md).
+
+### 6.1 Retirado
+
+`main_files/Evaluaciones.md`, `main_files/Experiencias_aprendizaje.md` y `main_files/GUION_PMD.md`
+eran copias de material institucional de planificación. Salieron de la rama y `main_files/` quedó
+en `.gitignore`. **Siguen en la historia de git y en los forks existentes**: limpiar la historia
+(`git filter-repo`) es una decisión aparte.
+
+### 6.2 Agregado
+
+| Archivo | IL (programa) | Qué aporta |
+|---|---|---|
+| `RA1/IL1.3/5-rag-hibrido-externo.ipynb` | IL1.2, IL1.3 | Fuente interna + API de Wikipedia (fixture offline), BM25 + vectores + RRF + rerank, recall@k/MRR, enrutamiento con salida estructurada, control de contexto y citas |
+| `RA1/IL1.4/3-evaluacion-rag-deepeval.ipynb` | IL1.4 | Context precision/recall, faithfulness, answer relevancy (definiciones de RAGAS), juez LLM y DeepEval |
+| `RA2/IL2.2/4-memoria-largo-plazo.ipynb` | IL2.2 | `InMemoryStore` con índice semántico, memoria entre `thread_id`, aislamiento por usuario, borrado |
+| `RA2/IL2.2/5-mcp-real.ipynb` + `mcp_servidor_inventario.py` | IL2.1, IL2.2 | Servidor `FastMCP`, cliente oficial y agente con `langchain-mcp-adapters` |
+| `RA3/IL3.1/4-metricas-precision-consistencia.ipynb` | IL3.1 | Precisión y consistencia con variabilidad de datos, temperatura, juez estructurado vs humano |
+| `RA3/IL3.1/5-opentelemetry-genai.py` (+ `docker-compose.phoenix.yml`) | IL3.1, IL3.2 | Trazas `gen_ai.*` por middleware; JSONL, consola y OTLP (Phoenix/Langfuse); fallas inyectadas; variantes base/mejorada |
+| `RA3/IL3.1/6-dashboard-streamlit.py` | IL3.1, IL3.4 | Dashboard de monitoreo con antes/después |
+| `RA3/IL3.2/3-analisis-logs-pandas.ipynb` | IL3.2 | Árbol de spans, métricas por paso, tiempo propio, causa de fallas |
+| `RA3/IL3.3/3-marco-normativo-y-privacidad.md` | IL3.3 | AI Act + Digital Omnibus, NIST AI RMF / AI 600-1, ISO/IEC 42001, Ley 21.719 (vigencia postergada al 15-oct-2027 por la Ley 21.855), proyecto de ley de IA |
+| `RA3/IL3.3/4-red-team-rag-y-agentes.ipynb` | IL3.3 | Envenenamiento de RAG e inyección indirecta con mitigaciones medidas; DoS por bucle de agente con límites |
+| `docs/plantilla_informe_mejoras.md` | IL3.4 | Plantilla genérica del informe de mejoras con evidencia |
+| `tests/notebooks/`, `tests/ra1/`, `tests/ra2/`, `tests/ra3/test_trazas_otel_y_dashboard.py` | — | La CI ejecuta los notebooks nuevos en modo simulado y prueba el servidor MCP, el JSONL y el dashboard |
+
+Todo el material nuevo **corre sin `GROQ_API_KEY`** (LLM simulado y embeddings léxicos, avisado
+en cada salida) y con clave usa Groq. Los casos son de empresas ficticias.
+
+### 6.3 Dependencias
+
+| Paquete | Versión (PyPI, 3-dic-2026) | Decisión |
+|---|---|---|
+| `opentelemetry-sdk`, `opentelemetry-exporter-otlp-proto-http` | 1.45.3 | Directas (ya estaban en el lock por CrewAI) |
+| `opentelemetry-semantic-conventions` | 0.66b3 | Directa; los atributos GenAI viven en `_incubating` (estado *Development*) |
+| `mcp` | 1.30.0 (última 2.3.0) | Directa; queda en 1.x por el tope `mcp<2` de CrewAI |
+| `langchain-mcp-adapters` | 0.3.2 | Directa (pide `mcp<2`) |
+| `bm25s` | 0.3.17 | Directa (`rank-bm25` no publica desde 2022) |
+| `deepeval` | 4.3.7 | **Fuera del lock**: fija `click<8.4`, que obliga a bajar huggingface-hub 1.33→1.16 y transformers 5.24→5.17. Se usa con `uv run --with deepeval==4.3.7`; la CI lo hace así para `tests/ra1/test_rag_deepeval.py` |
+| `ragas` | 0.4.4 | **No se usa**: exige `langchain-community` (sunset) y `langchain-openai`. Sus métricas se implementan a mano en IL1.4 |
+| `arize-phoenix`, `langfuse` | 22.1.0 / 5.3.0 | No se instalan: se les envía OTLP desde el exportador estándar. Phoenix corre en Docker (`arizephoenix/phoenix:version-22.1.0`) |
+
+### 6.4 Verificación (3 dic 2026)
+
+| Qué | Resultado |
+|---|---|
+| `uv sync --frozen` + `scripts/verify_env.py` | OK, con los imports nuevos |
+| `scripts/validate_repo.py` | OK en las 5 validaciones |
+| `pytest tests/` | **100 passed, 1 skipped** (antes 83). El *skip* es DeepEval sin instalar. Incluye 7 notebooks ejecutados en modo simulado |
+| `uv run --with deepeval==4.3.7 pytest tests/ra1/test_rag_deepeval.py` | 4 passed |
+| Exportador OTLP de `5-opentelemetry-genai.py` contra un receptor HTTP local | `POST /v1/traces` (protobuf) recibido |
+| `ruff` (F401/F811/F841/E9) | 0 hallazgos en archivos nuevos; los 49 previos no cambian |
+
+**No se verificó** (requiere clave o Docker): la ejecución contra Groq de los notebooks nuevos
+(jueces con `strict=True`, GEval/Faithfulness de DeepEval, enrutador del RAG híbrido), el
+cross-encoder y la API de Wikipedia en vivo, y Phoenix/Langfuse reales. Conviene un
+`uv run python scripts/e2e.py` sobre estas carpetas antes de clase.
+
+### 6.5 Pendiente
+
+- IL1.3 (arquitectura RAG): falta una sección "pipeline RAG" en `RA2/IL2.4/0-arquitectura-ra2.md`.
+- Propuestas de la revisión sin hacer: plan-and-execute con replanificación y `interrupt()` (P7),
+  structured outputs en los notebooks de IL1.2 (P2), guardrails con modelo (P4), otro framework
+  (Pydantic AI / smolagents), Grafana + Prometheus.
+- Siguen abiertas las decisiones de §5 (agrupación de CrewAI, Swarm_101, merge a `main`).

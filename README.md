@@ -237,7 +237,8 @@ Recuerda la diferencia entre los dos verificadores:
 | `scripts/verify_env.py` | Que todas las librerías del curso importen | No |
 | `scripts/verify_groq.py` | Que la API key, Groq y los embeddings funcionen | Sí, muy poca |
 | `scripts/validate_repo.py` | Notebooks con formato válido, salidas sin errores ni API keys, sin referencias a GitHub Models, `requirements.txt` alineado con `pyproject.toml` y scripts que compilan (lo corre la CI; `--fix` repara el formato de los notebooks) | No |
-| `uv run pytest tests/` | Observabilidad (IL3.1, IL3.2), guardrails, API y configuración de Caddy. Tiene que terminar sin `failed` ni `xfailed` | No |
+| `uv run pytest tests/` | Observabilidad y trazas OpenTelemetry (IL3.1, IL3.2), dashboard, servidor MCP (IL2.2), guardrails, API y configuración de Caddy; además **ejecuta en modo simulado los notebooks que lo soportan** (`tests/notebooks/`). Tiene que terminar sin `failed` ni `xfailed` | No |
+| `uv run --with deepeval==4.3.7 pytest tests/ra1/test_rag_deepeval.py` | Evaluación de RAG con DeepEval (DeepEval no está en `uv.lock`; ver `RA1/IL1.4/README.md`) | No |
 | `scripts/e2e.py` | Ejecuta de punta a punta todos los notebooks y scripts (o una carpeta: `scripts/e2e.py RA2/IL2.1`) y marca también los errores que un notebook captura e imprime | Sí, bastante: pensado para el docente |
 
 Para mostrar RA3 en casa (métricas, trazas y la API sin Docker) el paso a paso
@@ -330,25 +331,31 @@ contenedor (`docker compose down && docker compose up`) para que tome los nuevos
 ## Estructura del Proyecto
 
 ```
+docs/  # Mapa del curso (EA ↔ IL ↔ notebook ↔ semana), plantilla de informe de mejoras, actualización 2027-1
+
 RA1/  # Fundamentos de IA Generativa y Prompt Engineering
   IL1.1/  # Introducción a LLMs y conexión con APIs
   IL1.2/  # Técnicas de prompting (zero-shot, few-shot, chain-of-thought)
-  IL1.3/  # Infraestructura RAG (Retrieval-Augmented Generation)
-  IL1.4/  # Evaluación y optimización de LLMs
+  IL1.3/  # Infraestructura RAG (vectorial e híbrido con fuente externa)
+  IL1.4/  # Evaluación y optimización de LLMs (métricas RAG, juez LLM, DeepEval)
 
 RA2/  # Desarrollo de Agentes Inteligentes con LLM
   IL2.1/  # Arquitectura y frameworks (LangChain, CrewAI)
-  IL2.2/  # Memoria y herramientas externas (MCP)
+  IL2.2/  # Memoria corta y de largo plazo, herramientas externas y MCP real
   IL2.3/  # Planificación y orquestación de agentes
   IL2.4/  # Documentación técnica y diseño de arquitectura
 
 RA3/  # Observabilidad, Seguridad y Ética en Agentes IA
-  IL3.1/  # Herramientas de observabilidad y métricas
-  IL3.2/  # Trazabilidad y procesamiento de logs
-  IL3.3/  # Protocolos de seguridad y ética
+  IL3.1/  # Observabilidad: precisión/consistencia, OpenTelemetry GenAI, dashboard Streamlit
+  IL3.2/  # Trazabilidad y análisis de logs (pandas)
+  IL3.3/  # Seguridad, ética, marco normativo y red team
   IL3.4/  # Escalabilidad y sostenibilidad
   IL3.5/  # Ciberseguridad y despliegue en AWS
 ```
+
+> **Numeración:** en RA1 los códigos IL del programa de la asignatura no coinciden con los
+> nombres de carpeta (p. ej. el IL de RAG del programa vive en `RA1/IL1.3`). Las carpetas no se
+> renombran para no romper enlaces; la equivalencia está en [`docs/mapa_curso.md`](docs/mapa_curso.md).
 
 Cada subcarpeta IL contiene:
 - **Notebooks (`.ipynb`)**: Prácticas guiadas paso a paso
@@ -370,6 +377,10 @@ Cada subcarpeta IL contiene:
 | `crewai[litellm]` / `crewai_tools` | Orquestación multi-agente y herramientas CrewAI (el extra `[litellm]` es el que permite a CrewAI hablar con Groq) |
 | `faiss-cpu` | Base de datos vectorial para RAG |
 | `langsmith` | Observabilidad y evaluación de LLMs |
+| `opentelemetry-sdk` (+ exportador OTLP) | Trazas estándar con las convenciones GenAI; exportables a Phoenix o Langfuse |
+| `mcp` / `langchain-mcp-adapters` | SDK oficial de Model Context Protocol y su puente con LangChain |
+| `bm25s` | Búsqueda léxica BM25 para el RAG híbrido |
+| `deepeval` (opcional, fuera del lock) | Evaluación de RAG/LLM: `uv run --with deepeval==4.3.7 …` |
 | `streamlit` | Interfaces web para demos |
 | `pandas` / `numpy` | Procesamiento y análisis de datos |
 | `matplotlib` / `plotly` | Visualización de datos |
@@ -383,6 +394,11 @@ Cada subcarpeta IL contiene:
 3. **RA3** para llevar tus agentes a producción
 
 Cada IL tiene ejemplos autocontenidos y README propio con explicaciones detalladas.
+
+**¿Sin API key todavía?** Los notebooks nuevos de 2027-1 (evaluación, RAG híbrido, memoria de
+largo plazo, MCP, trazas, análisis de logs y red team) funcionan **sin `GROQ_API_KEY`** en modo
+simulado: verás el flujo completo con un LLM simulado y números de ejemplo, avisado en cada salida.
+Con la clave, el mismo notebook usa Groq de verdad.
 
 ---
 

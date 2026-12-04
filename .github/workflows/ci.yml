@@ -27,8 +27,18 @@ jobs:
       - name: Validar repositorio
         run: uv run python scripts/validate_repo.py
 
+      # Incluye tests/notebooks: ejecuta, sin clave y en modo simulado, los notebooks nuevos.
       - name: Tests
+        env:
+          MPLBACKEND: Agg
         run: uv run pytest tests/ -q
+
+      # DeepEval no está en uv.lock (fija click<8.4 y obligaría a bajar huggingface-hub y
+      # transformers): se instala solo para este paso, encima del entorno del curso.
+      - name: Tests de evaluación con DeepEval (fuera del lock)
+        env:
+          DEEPEVAL_TELEMETRY_OPT_OUT: "YES"
+        run: uv run --with deepeval==4.3.7 pytest tests/ra1/test_rag_deepeval.py -q
 
   docker:
     runs-on: ubuntu-latest
