@@ -21,7 +21,7 @@ RAIZ = Path(__file__).resolve().parent.parent
 SIN_RESPALDO = {
     "scripts/medir_tool_calling.py": "mide el tool calling de cada modelo por separado",
     "scripts/verify_groq.py": "diagnostica la clave y el modelo de Groq configurados",
-    "RA3/IL3.1/4-metricas-precision-consistencia.ipynb": "mide precisión y consistencia de un modelo",
+    "RA3/IL3.1/4-metricas-precision-consistencia.ipynb": "mide precisión y consistencia de un modelo (solo el juez rota)",
 }
 # SDK crudo usado a propósito sin completar(): comparación directa de APIs/modelos.
 SDK_SIN_COMPLETAR = {
@@ -65,11 +65,14 @@ def test_chatgroq_con_respaldo(ruta, fuente):
                                          if SDK_CRUDO.search(f) and r not in SDK_SIN_COMPLETAR])
 def test_sdk_crudo_con_completar(ruta, fuente):
     assert "def completar" in fuente, f"{ruta}: usa Groq() sin completar()"
+    assert 'params["messages"] = [mensaje_estandar(m) for m in params["messages"]]' in fuente, (
+        f"{ruta}: completar() no limpia el historial antes de pasarlo a Mistral")
 
 
 @pytest.mark.parametrize("ruta,fuente", [(r, f) for r, f in con_llm() if CREWAI_LLM.search(f)])
 def test_crewai_con_fallbacks(ruta, fuente):
     assert "fallbacks=respaldos_gratuitos(" in fuente, ruta
+    assert '"num_retries"' in fuente, f"{ruta}: Mistral (2 peticiones/min por modelo) necesita reintentos"
 
 
 @pytest.mark.parametrize("ruta,fuente", [(r, f) for r, f in con_llm()
@@ -80,6 +83,26 @@ def test_colab_lee_la_clave_de_mistral(ruta, fuente):
     """En Colab la clave opcional de Mistral también sale de los Secrets."""
     if "google.colab" in fuente:
         assert 'userdata.get("MISTRAL_API_KEY")' in fuente, ruta
+
+
+def test_mensaje_estandar_quita_reasoning():
+    """Un historial con la respuesta de gpt-oss (trae `reasoning`) debe llegar limpio a Mistral."""
+    from groq.types.chat import ChatCompletionMessage
+
+    fuente = codigo(RAIZ / "RA2/IL2.2/3-herramientas-externas.ipynb")
+    inicio = fuente.index("CAMPOS_ESTANDAR =")
+    fin = fuente.index("def completar")
+    espacio: dict = {}
+    exec(fuente[inicio:fin], espacio)
+    respuesta = ChatCompletionMessage.model_validate({
+        "role": "assistant", "content": None, "reasoning": "primero llamo a clima",
+        "tool_calls": [{"id": "fc_1", "type": "function",
+                        "function": {"name": "clima", "arguments": '{"ciudad": "Concepcion"}'}}],
+    })
+    limpio = espacio["mensaje_estandar"](respuesta)
+    assert limpio == {"role": "assistant", "tool_calls": [
+        {"id": "fc_1", "type": "function", "function": {"name": "clima", "arguments": '{"ciudad": "Concepcion"}'}}]}
+    assert espacio["mensaje_estandar"]({"role": "user", "content": "hola"}) == {"role": "user", "content": "hola"}
 
 
 def test_backend_tiene_respaldo():

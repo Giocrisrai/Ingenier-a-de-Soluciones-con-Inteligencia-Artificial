@@ -46,7 +46,9 @@ def respaldos_gratuitos(primero):
     respaldos = [f"groq/{m}" for m in ("openai/gpt-oss-120b", "openai/gpt-oss-20b") if m != primero]
     if os.getenv("MISTRAL_API_KEY"):
         # drop_params: LiteLLM quita lo que Mistral no acepta (p. ej. reasoning_effort).
-        respaldos += [{"model": f"mistral/{m}", "drop_params": True}
+        # num_retries: la capa gratuita de Mistral admite ~2 peticiones/min y un agente de
+        # CrewAI encadena varias; ante un 429 LiteLLM espera (1, 2, 4… hasta 10 s) y reintenta.
+        respaldos += [{"model": f"mistral/{m}", "drop_params": True, "num_retries": 8}
                       for m in ("ministral-14b-latest", "ministral-8b-latest", "ministral-3b-latest")]
     return respaldos
 

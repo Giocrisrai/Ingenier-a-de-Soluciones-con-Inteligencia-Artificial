@@ -81,12 +81,31 @@ def proveedores_gratuitos(primero):
     return pares
 
 
+CAMPOS_ESTANDAR = ("role", "content", "name", "tool_calls", "tool_call_id")
+
+
+def mensaje_estandar(mensaje):
+    """Copia del mensaje con solo los campos estándar. Las respuestas de gpt-oss traen
+    `reasoning`: Groq lo acepta de vuelta en el historial, Mistral responde 422."""
+    if not isinstance(mensaje, dict):  # mensaje de respuesta del SDK (objeto pydantic)
+        mensaje = mensaje.model_dump(exclude_none=True)
+    mensaje = {k: v for k, v in mensaje.items() if k in CAMPOS_ESTANDAR}
+    if "tool_calls" in mensaje:
+        mensaje["tool_calls"] = [
+            {"id": t["id"], "type": "function",
+             "function": {"name": t["function"]["name"], "arguments": t["function"]["arguments"]}}
+            for t in mensaje["tool_calls"]
+        ]
+    return mensaje
+
+
 def completar(**kwargs):
     """Como cliente.chat.completions.create(**kwargs), con respaldo ante un 429."""
     for cliente_llm, modelo in proveedores_gratuitos(kwargs["model"]):
         params = {**kwargs, "model": modelo}
-        if not isinstance(cliente_llm, Groq):  # parámetros que Mistral no acepta
+        if not isinstance(cliente_llm, Groq):  # Mistral es más estricto que Groq
             params = {k: v for k, v in params.items() if k not in SOLO_GROQ}
+            params["messages"] = [mensaje_estandar(m) for m in params["messages"]]
         try:
             return cliente_llm.chat.completions.create(**params)
         except CUOTA_AGOTADA as error:
