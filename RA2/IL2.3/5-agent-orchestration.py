@@ -77,7 +77,18 @@ def llm_con_respaldo(primero=MODELO, **params):
     return principal.with_fallbacks(respaldos, exceptions_to_handle=CUOTA_AGOTADA)
 
 
-llm = llm_con_respaldo(temperature=0.7)
+# max_tokens acota cada respuesta: Groq cuenta entrada + max_tokens contra el límite por minuto.
+llm = llm_con_respaldo(temperature=0.7, max_tokens=2048)
+
+MAX_CARACTERES_CONTEXTO = 1200  # ≈ 300 tokens por resultado previo
+
+
+def extracto(texto: str, limite: int = MAX_CARACTERES_CONTEXTO) -> str:
+    """Primeros `limite` caracteres del resultado, cortando en un salto de línea si se puede."""
+    if len(texto) <= limite:
+        return texto
+    corte = texto.rfind("\n", 0, limite)
+    return texto[: corte if corte > limite // 2 else limite] + " […]"
 
 print("✅ LLM configurado correctamente\n")
 
@@ -264,9 +275,12 @@ class Orchestrator:
             
             results.append(result)
             
-            # Actualizar contexto con resultados previos
+            # Actualizar contexto con resultados previos, RECORTADOS. Pasar cada resultado
+            # completo hace crecer el prompt en cada tarea: en la 3.ª ya superaba los 8K
+            # tokens por minuto de la capa gratuita de Groq y la API respondía 413
+            # ("Request too large"). Presupuesto de contexto: un extracto por tarea.
             if result["status"] == "completed":
-                context[f"task_{i}_result"] = result["result"]
+                context[f"task_{i}_result"] = extracto(result["result"])
         
         return results
     

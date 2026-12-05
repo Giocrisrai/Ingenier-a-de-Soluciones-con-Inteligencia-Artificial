@@ -81,18 +81,27 @@ de lo que parece:
 
 | Vía de código | `openai/gpt-oss-120b` | `openai/gpt-oss-20b` |
 |---|---|---|
-| SDK crudo de Groq, esquema JSON escrito a mano, prompt en español | 7/10 | **10/10** |
-| LangChain `create_openai_tools_agent` con el prompt `hwchase17/openai-tools-agent` (en inglés) | **6/6** | 4/6 |
+| A. SDK crudo de Groq, esquema JSON escrito a mano, prompt en español (10 intentos) | 7/10 | **10/10** |
+| B. LangChain `create_openai_tools_agent` + `AgentExecutor` (6 intentos) | 6/6 | 6/6 |
+| C. Cadena multi-paso clima → tomar_nota, SDK crudo (4 intentos) | **4/4** | 3/4 (1 × `tool_use_failed`) |
 
-**El "mejor modelo para herramientas" se invierte según la vía.** No hay un ganador absoluto:
-depende del prompt del sistema y de cómo se le presenten las herramientas al modelo.
+Medición del 5 de diciembre de 2026 con `scripts/medir_tool_calling.py`. En la prueba A los tres
+fallos del modelo grande no son errores de la API: **respondió de memoria sin llamar a la
+herramienta**, algo que con `tool_choice="auto"` el modelo tiene permitido hacer.
+
+**El "mejor modelo para herramientas" depende de la vía.** El modelo pequeño gana con una sola
+llamada y prompt en español; el grande gana en la cadena de varios pasos; con el agente de
+LangChain empatan. (En agosto de 2026, con otro prompt, la prueba B dio 6/6 contra 4/6 a favor del
+grande: el mismo test cambia entre versiones del modelo y del prompt.) Con 4 a 10 intentos, una
+diferencia de un acierto es una pista, no una conclusión.
 
 > **Reproducir la medición:** `uv run python scripts/medir_tool_calling.py --proveedor groq` (o `--proveedor mistral --modelos ministral-8b-latest`) corre las tres pruebas (SDK crudo, agente de LangChain y cadena multi-paso) con estas mismas herramientas y entrega la tabla en Markdown; `--simular` prueba el script sin red ni cuota.
 
-Y hay un tercer caso: cuando el agente encadena **varias** llamadas a herramientas dentro de una
-misma conversación, algunos modelos fallan. Medición de agosto de 2026 con los Llama ya retirados
-(cadena de 2 pasos, 4 intentos): `llama-3.1-8b` 2/4 · `openai/gpt-oss-20b` **4/4**. Por eso existe `GROQ_MODEL_TOOLS`
-(`openai/gpt-oss-20b`, un modelo open-weight servido por Groq, no la API de OpenAI).
+La prueba C es el caso más exigente: el agente encadena **varias** llamadas a herramientas dentro
+de una misma conversación. En agosto de 2026, con los Llama ya retirados, `llama-3.1-8b` acertó 2/4 y
+`openai/gpt-oss-20b` 4/4; por eso existe `GROQ_MODEL_TOOLS` (`openai/gpt-oss-20b`, un modelo
+open-weight servido por Groq, no la API de OpenAI). En diciembre el 20b falló una de cuatro con
+`tool_use_failed`: el notebook lo maneja con reintento, que es justo la lección del final.
 
 Por eso en este curso:
 
@@ -112,21 +121,21 @@ Por eso en este curso:
 Repetimos exactamente la misma medición contra **Mistral**, que habla el mismo protocolo
 (lo viste en IL1.1) y también tiene capa gratuita:
 
-| Modelo | Llamadas correctas (10 intentos) | Cadenas multi-paso (4 intentos) |
-|---|---|---|
-| `openai/gpt-oss-120b` (Groq) | 7/10 | falla |
-| `openai/gpt-oss-20b` (Groq) | 10/10 | 2/4 |
-| `mistral-small-latest` | **10/10** | **4/4** |
+| Modelo | A. SDK crudo (10) | B. Agente LangChain (6) | C. Multi-paso (4) |
+|---|---|---|---|
+| `openai/gpt-oss-120b` (Groq) | 7/10 | 6/6 | 4/4 |
+| `openai/gpt-oss-20b` (Groq) | 10/10 | 6/6 | 3/4 |
+| `ministral-8b-latest` (Mistral) | **10/10** | **6/6** | **4/4** |
 
-Medición de agosto de 2026. En diciembre de 2026 la capa gratuita de Mistral ya no da
-acceso a `mistral-small-latest` (responde `429` con límite de 0 peticiones por minuto); el
-modelo gratuito con herramientas es `ministral-8b-latest`, con 2 peticiones por minuto.
-Si repites la medición, usa ese y espera entre llamadas.
+Medición del 4 y 5 de diciembre de 2026. La capa gratuita de Mistral ya no da acceso a
+`mistral-small-latest` (responde `429` con límite de 0 peticiones por minuto); el modelo gratuito
+con herramientas es `ministral-8b-latest`, con 2 peticiones por minuto **por modelo**. El script
+espera entre llamadas por eso. En agosto, `mistral-small-latest` también había sacado 10/10 y 4/4.
 
-Mistral acertó donde los modelos de Groq fallaron, incluidas las cadenas de varios pasos que en este
-curso obligaron a añadir reintentos. **Eso no significa que Mistral sea "mejor"**: significa
-que el formato de llamada a herramientas se le da mejor. Otro modelo puede ganarle en
-razonamiento, en velocidad o en coste.
+Mistral no falló ninguna, y es un modelo de 8B. **Eso no significa que Mistral sea "mejor"**:
+significa que el formato de llamada a herramientas se le da bien. Otro modelo puede ganarle en
+razonamiento, en velocidad (Groq es varias veces más rápido) o en coste. Por eso en el curso es
+el **respaldo** cuando Groq agota la cuota diaria, no el modelo principal.
 
 La conclusión práctica no es "usa Mistral", sino: **cuando montes un agente, mide el
 proveedor y el modelo con TUS herramientas antes de decidir.** Es barato de medir y caro
